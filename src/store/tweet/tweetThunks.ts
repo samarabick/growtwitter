@@ -14,18 +14,18 @@ import { getProfileFeed as getProfileFeedSlice } from "./tweetSlice";
 import axios from "axios";
 
 interface fetchFollowingFeedThunkProps {
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   silentRefresh?: boolean;
 }
 
 export const fetchFollowingFeedThunk = createAsyncThunk(
   "tweet/fetchTweetsFeed",
   async (
-    { loggedloggedUserToken }: fetchFollowingFeedThunkProps,
+    { loggedUserToken }: fetchFollowingFeedThunkProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
-      const tweets = await getFollowingFeedService(loggedloggedUserToken);
+      const tweets = await getFollowingFeedService(loggedUserToken);
 
       dispatch(getHomeFeedSlice(tweets));
     } catch (error) {
@@ -37,7 +37,7 @@ export const fetchFollowingFeedThunk = createAsyncThunk(
 );
 
 interface fetchProfileFeedThunkProps {
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   silentRefresh?: boolean;
 }
@@ -45,11 +45,11 @@ interface fetchProfileFeedThunkProps {
 export const fetchProfileFeedThunk = createAsyncThunk(
   "tweet/fetchTweetsProfile",
   async (
-    { loggedloggedUserToken, profileOwnerId }: fetchProfileFeedThunkProps,
+    { loggedUserToken, profileOwnerId }: fetchProfileFeedThunkProps,
     { dispatch },
   ) => {
     const tweets = await getProfileFeedService({
-      loggedUserToken: loggedloggedUserToken,
+      loggedUserToken: loggedUserToken,
       userId: profileOwnerId,
     });
     dispatch(getProfileFeedSlice(tweets));
@@ -58,7 +58,7 @@ export const fetchProfileFeedThunk = createAsyncThunk(
 
 interface DeleteTweetThunkProps {
   tweetId: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   type: string;
 }
@@ -66,23 +66,18 @@ interface DeleteTweetThunkProps {
 export const deleteTweetThunk = createAsyncThunk(
   "tweet/deleteTweet",
   async (
-    {
-      tweetId,
-      loggedloggedUserToken,
-      profileOwnerId,
-      type,
-    }: DeleteTweetThunkProps,
+    { tweetId, loggedUserToken, profileOwnerId, type }: DeleteTweetThunkProps,
     { dispatch },
   ) => {
     await deleteTweetService({
       tweetId,
-      loggedloggedUserToken,
+      loggedUserToken,
     });
 
     if (type === "home") {
       dispatch(
         fetchFollowingFeedThunk({
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -90,7 +85,7 @@ export const deleteTweetThunk = createAsyncThunk(
       dispatch(
         fetchProfileFeedThunk({
           profileOwnerId: profileOwnerId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -102,7 +97,7 @@ export const deleteTweetThunk = createAsyncThunk(
 
 interface CreateTweetThunkProps {
   contentTweet: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   userId: string;
   type: string;
 }
@@ -110,23 +105,18 @@ interface CreateTweetThunkProps {
 export const createTweetThunk = createAsyncThunk(
   "tweet/createTweet",
   async (
-    {
-      contentTweet,
-      loggedloggedUserToken,
-      userId,
-      type,
-    }: CreateTweetThunkProps,
+    { contentTweet, loggedUserToken, userId, type }: CreateTweetThunkProps,
     { dispatch },
   ) => {
     await createTweetService({
       contentTweet: contentTweet,
-      loggedloggedUserToken: loggedloggedUserToken,
+      loggedUserToken: loggedUserToken,
     });
 
     if (type === "/home") {
       dispatch(
         fetchFollowingFeedThunk({
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -134,7 +124,7 @@ export const createTweetThunk = createAsyncThunk(
       dispatch(
         fetchProfileFeedThunk({
           profileOwnerId: userId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -149,7 +139,7 @@ export const createTweetThunk = createAsyncThunk(
 interface ReplyTweetThunkProps {
   content: string;
   tweetId: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   type?: string;
 }
@@ -160,7 +150,7 @@ export const replyTweetThunk = createAsyncThunk(
     {
       content,
       tweetId,
-      loggedloggedUserToken,
+      loggedUserToken,
       profileOwnerId,
       type,
     }: ReplyTweetThunkProps,
@@ -169,12 +159,12 @@ export const replyTweetThunk = createAsyncThunk(
     await replyTweetService({
       content: content,
       tweetId: tweetId,
-      loggedUserToken: loggedloggedUserToken,
+      loggedUserToken: loggedUserToken,
     });
     if (type === "home") {
       dispatch(
         fetchFollowingFeedThunk({
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -182,7 +172,7 @@ export const replyTweetThunk = createAsyncThunk(
       dispatch(
         fetchProfileFeedThunk({
           profileOwnerId: profileOwnerId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -193,7 +183,7 @@ export const replyTweetThunk = createAsyncThunk(
 
 interface LikeUnlikeTweetThunkProps {
   tweetId: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   silent?: boolean;
   type?: string;
@@ -209,7 +199,7 @@ export const likeTweetThunk = createAsyncThunk(
   async (
     {
       tweetId,
-      loggedloggedUserToken,
+      loggedUserToken,
       type,
       profileOwnerId,
     }: LikeUnlikeTweetThunkProps,
@@ -217,12 +207,12 @@ export const likeTweetThunk = createAsyncThunk(
   ) => {
     const result = await likeTweetService({
       tweetId: tweetId,
-      loggedloggedUserToken: loggedloggedUserToken,
+      loggedUserToken: loggedUserToken,
     });
     if (type === "home") {
       dispatch(
         fetchFollowingFeedThunk({
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -230,7 +220,7 @@ export const likeTweetThunk = createAsyncThunk(
       dispatch(
         fetchProfileFeedThunk({
           profileOwnerId: profileOwnerId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -244,7 +234,7 @@ export const unlikeTweetThunk = createAsyncThunk(
   async (
     {
       tweetId,
-      loggedloggedUserToken,
+      loggedUserToken,
       profileOwnerId,
       type,
     }: LikeUnlikeTweetThunkProps,
@@ -252,12 +242,12 @@ export const unlikeTweetThunk = createAsyncThunk(
   ) => {
     const result = await unlikeTweetService({
       tweetId: tweetId,
-      loggedloggedUserToken: loggedloggedUserToken,
+      loggedUserToken: loggedUserToken,
     });
     if (type === "home") {
       dispatch(
         fetchFollowingFeedThunk({
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );
@@ -265,7 +255,7 @@ export const unlikeTweetThunk = createAsyncThunk(
       dispatch(
         fetchProfileFeedThunk({
           profileOwnerId: profileOwnerId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           silentRefresh: true,
         }),
       );

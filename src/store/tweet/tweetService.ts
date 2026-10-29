@@ -3,13 +3,10 @@ import axios from "axios";
 
 export interface TweetProps {
   tweetId: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
 }
 
-export async function likeTweet({
-  tweetId,
-  loggedloggedUserToken,
-}: TweetProps) {
+export async function likeTweet({ tweetId, loggedUserToken }: TweetProps) {
   try {
     const result = await axios.post(
       "https://growtwitter-api-dny6.onrender.com/likes",
@@ -18,7 +15,7 @@ export async function likeTweet({
       },
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -28,16 +25,13 @@ export async function likeTweet({
   }
 }
 
-export async function unlikeTweet({
-  tweetId,
-  loggedloggedUserToken,
-}: TweetProps) {
+export async function unlikeTweet({ tweetId, loggedUserToken }: TweetProps) {
   try {
     const result = await axios.delete(
       "https://growtwitter-api-dny6.onrender.com/likes",
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
         data: {
           tweetId: tweetId,
@@ -50,16 +44,13 @@ export async function unlikeTweet({
   }
 }
 
-export async function deleteTweet({
-  tweetId,
-  loggedloggedUserToken,
-}: TweetProps) {
+export async function deleteTweet({ tweetId, loggedUserToken }: TweetProps) {
   try {
     await axios.delete(
       `https://growtwitter-api-dny6.onrender.com/tweets/${tweetId}`,
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -70,12 +61,12 @@ export async function deleteTweet({
 
 export interface CreateTweetProps {
   contentTweet: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
 }
 
 export async function createTweet({
   contentTweet,
-  loggedloggedUserToken,
+  loggedUserToken,
 }: CreateTweetProps) {
   try {
     await axios.post(
@@ -85,7 +76,7 @@ export async function createTweet({
       },
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );

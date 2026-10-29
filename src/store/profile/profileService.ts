@@ -1,12 +1,12 @@
 import axios from "axios";
 
 export interface GetProfileProps {
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
 }
 
 export async function getProfile({
-  loggedloggedUserToken,
+  loggedUserToken,
   profileOwnerId,
 }: GetProfileProps) {
   try {
@@ -14,7 +14,7 @@ export async function getProfile({
       `https://growtwitter-api-dny6.onrender.com/users/${profileOwnerId}`,
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -26,7 +26,7 @@ export async function getProfile({
 }
 
 export async function followProfile({
-  loggedloggedUserToken,
+  loggedUserToken,
   profileOwnerId,
 }: GetProfileProps) {
   try {
@@ -37,7 +37,7 @@ export async function followProfile({
       },
       {
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -49,7 +49,7 @@ export async function followProfile({
 }
 
 export async function unfollowProfile({
-  loggedloggedUserToken,
+  loggedUserToken,
   profileOwnerId,
 }: GetProfileProps) {
   try {
@@ -60,7 +60,7 @@ export async function unfollowProfile({
           userId: profileOwnerId,
         },
         headers: {
-          Authorization: `Bearer ${loggedloggedUserToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );

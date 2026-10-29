@@ -45,10 +45,13 @@ export const loadLogin = createAsyncThunk(
 
 export const loadProfileUserLoggedThunk = createAsyncThunk(
   "profileUserLogged/loadProfileUserLogged",
-  async ({ loggedUserToken, userId }: GetProfileProps, { dispatch }) => {
+  async (
+    { loggedUserToken, profileOwnerId }: GetProfileProps,
+    { dispatch },
+  ) => {
     const userLoggedProfile = await getProfileService({
       loggedUserToken: loggedUserToken,
-      userId: userId,
+      profileOwnerId: profileOwnerId,
     });
     dispatch(getUserProfile(userLoggedProfile));
   },

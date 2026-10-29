@@ -64,7 +64,7 @@ export function Feed({ fetchFeed, type }: Props) {
               <div className="shadow-b-md border-t border-tututu ">
                 <TweetsFeed
                   tweet={tweet}
-                  loggedloggedUserToken={loggedUser.token}
+                  loggedUserToken={loggedUser.token}
                   profileOwnerId={profileOwnerId}
                   isNotReply={true}
                   type={type}

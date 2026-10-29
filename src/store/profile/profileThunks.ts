@@ -12,12 +12,12 @@ import axios from "axios";
 export const loadProfileThunk = createAsyncThunk(
   "profile/loadProfile",
   async (
-    { loggedloggedUserToken, profileOwnerId }: GetProfileProps,
+    { loggedUserToken, profileOwnerId }: GetProfileProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const profile = await getProfileService({
-        loggedloggedUserToken: loggedloggedUserToken,
+        loggedUserToken: loggedUserToken,
         profileOwnerId: profileOwnerId,
       });
       dispatch(getProfileSlice(profile));
@@ -30,7 +30,7 @@ export const loadProfileThunk = createAsyncThunk(
 );
 
 interface FollowUnfollowProps {
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   userLoggedId: string;
 }
@@ -38,22 +38,18 @@ interface FollowUnfollowProps {
 export const followProfileThunk = createAsyncThunk(
   "profile/followProfile",
   async (
-    {
-      loggedloggedUserToken,
-      profileOwnerId,
-      userLoggedId,
-    }: FollowUnfollowProps,
+    { loggedUserToken, profileOwnerId, userLoggedId }: FollowUnfollowProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const result = await followProfileService({
-        loggedloggedUserToken: loggedloggedUserToken,
+        loggedUserToken: loggedUserToken,
         profileOwnerId: profileOwnerId,
       });
       dispatch(
         loadProfileUserLoggedThunk({
           profileOwnerId: userLoggedId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
         }),
       );
       return result;
@@ -62,7 +58,7 @@ export const followProfileThunk = createAsyncThunk(
         dispatch(
           loadProfileThunk({
             profileOwnerId: profileOwnerId,
-            loggedloggedUserToken: loggedloggedUserToken,
+            loggedUserToken: loggedUserToken,
           }),
         );
         return rejectWithValue("Não foi possível seguir. Tente novamente.");
@@ -74,22 +70,18 @@ export const followProfileThunk = createAsyncThunk(
 export const unfollowProfileThunk = createAsyncThunk(
   "profile/unfollowProfile",
   async (
-    {
-      loggedloggedUserToken,
-      profileOwnerId,
-      userLoggedId,
-    }: FollowUnfollowProps,
+    { loggedUserToken, profileOwnerId, userLoggedId }: FollowUnfollowProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const result = await unfollowProfileService({
-        loggedloggedUserToken: loggedloggedUserToken,
+        loggedUserToken: loggedUserToken,
         profileOwnerId: profileOwnerId,
       });
       dispatch(
         loadProfileUserLoggedThunk({
           profileOwnerId: userLoggedId,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
         }),
       );
       return result;
@@ -98,7 +90,7 @@ export const unfollowProfileThunk = createAsyncThunk(
         dispatch(
           loadProfileThunk({
             profileOwnerId: profileOwnerId,
-            loggedloggedUserToken: loggedloggedUserToken,
+            loggedUserToken: loggedUserToken,
           }),
         );
         return rejectWithValue(

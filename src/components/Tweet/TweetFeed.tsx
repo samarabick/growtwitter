@@ -15,7 +15,7 @@ import { ReplyTweetModal } from "./Modais/ReplyTweetModal";
 
 interface Props {
   tweet: Tweet;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   profileOwnerId: string;
   isNotReply: boolean;
   type: string;
@@ -23,7 +23,7 @@ interface Props {
 
 export function TweetsFeed({
   tweet,
-  loggedloggedUserToken,
+  loggedUserToken,
   profileOwnerId,
   isNotReply,
   type,
@@ -50,7 +50,7 @@ export function TweetsFeed({
       await dispatch(
         unlikeTweetThunk({
           tweetId: tweet.id,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           profileOwnerId: profileOwnerId,
           type: type,
         }),
@@ -59,7 +59,7 @@ export function TweetsFeed({
       await dispatch(
         likeTweetThunk({
           tweetId: tweet.id,
-          loggedloggedUserToken: loggedloggedUserToken,
+          loggedUserToken: loggedUserToken,
           profileOwnerId: profileOwnerId,
           type: type,
         }),
@@ -81,7 +81,7 @@ export function TweetsFeed({
     await dispatch(
       deleteTweetThunk({
         tweetId: tweet.id,
-        loggedloggedUserToken: loggedloggedUserToken,
+        loggedUserToken: loggedUserToken,
         profileOwnerId: profileOwnerId,
         type: type,
       }),
@@ -206,7 +206,7 @@ export function TweetsFeed({
           <div>
             <ReplyTweetModal
               tweet={tweet}
-              loggedloggedUserToken={loggedloggedUserToken}
+              loggedUserToken={loggedUserToken}
               profileOwnerId={profileOwnerId}
               loggedUserImage={loggedUser.image}
               isReplyModalOpen={isReplyModalOpen}
@@ -224,7 +224,7 @@ export function TweetsFeed({
             tweet.replies.map((reply) => (
               <TweetsFeed
                 tweet={reply}
-                loggedloggedUserToken={loggedloggedUserToken}
+                loggedUserToken={loggedUserToken}
                 profileOwnerId={profileOwnerId}
                 isNotReply={false}
                 type={type}

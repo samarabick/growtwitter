@@ -3,7 +3,7 @@ import { replyTweetThunk } from "../../store/tweet/tweetThunks";
 import { useAppDispatch } from "../../store";
 interface Props {
   tweetId: string;
-  loggedloggedUserToken: string;
+  loggedUserToken: string;
   loggedUserImage: string | undefined;
   profileOwnerId: string;
   type: string;
@@ -12,7 +12,7 @@ interface Props {
 
 export function ReplyTweet({
   tweetId,
-  loggedloggedUserToken,
+  loggedUserToken,
   profileOwnerId,
   type,
   loggedUserImage,
@@ -48,7 +48,7 @@ export function ReplyTweet({
               replyTweetThunk({
                 content: text,
                 tweetId: tweetId,
-                loggedloggedUserToken: loggedloggedUserToken,
+                loggedUserToken: loggedUserToken,
                 profileOwnerId: profileOwnerId,
                 type: type,
               }),

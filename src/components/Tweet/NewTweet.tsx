@@ -63,7 +63,7 @@ export function NewTweet({ closeNewTweetModal, type }: Props) {
             await dispatch(
               createTweetThunk({
                 contentTweet: text,
-                loggedloggedUserToken: userLogged.token,
+                loggedUserToken: userLogged.token,
                 userId: userProfileId,
                 type: type,
               }),
