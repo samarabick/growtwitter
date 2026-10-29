@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { Author } from "../../types/index";
 import { useAppSelector } from "../../store";
 import { FollowUnfollow } from "./FollowUnfollow";
-import { FollowYou } from "./FollowYou";
+import { FollowYouTag } from "./FollowYouTag";
 
 interface Props {
   profile: Author;
@@ -47,7 +47,7 @@ export function CardFollowers({ profile }: Props) {
                 {`@${profile.username}`}
               </Link>
               <div className="">
-                <FollowYou profileId={profile.id} />
+                <FollowYouTag profileId={profile.id} />
               </div>
             </div>
           </div>

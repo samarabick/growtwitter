@@ -3,7 +3,7 @@ import { useAppDispatch } from "../../store/index";
 import { type LoginProps } from "../../store/user/userService";
 import { loadLogin } from "../../store/user/userThunks";
 import { Link, useNavigate } from "react-router-dom";
-import { LoginScreen } from "./LoginScreen";
+import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import meowtter2 from "../../assets/meowtter_2.png";
 import toast from "react-hot-toast";
 
@@ -108,7 +108,7 @@ export function Login() {
 
       {/* Carregamento  */}
 
-      {isLoading && <LoginScreen type="login" />}
+      {isLoading && <LoginLoadScreen type="login" />}
     </>
   );
 }

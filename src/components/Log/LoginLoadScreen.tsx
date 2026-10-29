@@ -8,7 +8,7 @@ interface Props {
   type: Loading;
 }
 
-export function LoginScreen({ type }: Props) {
+export function LoginLoadScreen({ type }: Props) {
   return (
     <>
       <div className="fixed inset-0 h-screen w-screen backdrop-blur-[2px] grid">

@@ -5,9 +5,9 @@ import { useEffect } from "react";
 import { fetchProfileFeedThunk } from "../../store/tweet/tweetThunks";
 import { loadProfileThunk } from "../../store/profile/profileThunks";
 import { ArrowLeftIcon, DotOutlineIcon } from "@phosphor-icons/react";
-import { FollowUnfollow } from "./FollowUnfollow";
+import { FollowUnfollow } from "../../components/Profile/FollowUnfollow";
 import { loadProfileUserLoggedThunk } from "../../store/user/userThunks";
-import { FollowYou } from "./FollowYou";
+import { FollowYouTag } from "../../components/Profile/FollowYouTag";
 import type { UserProfile } from "../../types";
 import toast from "react-hot-toast";
 
@@ -152,7 +152,7 @@ export function Profile() {
               </div>
               <div className="flex">
                 <p className="font-bold text-xl">{profile.name}</p>
-                <FollowYou profileId={profile.id} />
+                <FollowYouTag profileId={profile.id} />
               </div>
               <div>
                 <p className="text-sm">@{profile.username}</p>

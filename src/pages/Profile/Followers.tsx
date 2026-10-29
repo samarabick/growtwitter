@@ -1,7 +1,7 @@
 import { DotOutlineIcon } from "@phosphor-icons/react";
 import { useAppSelector } from "../../store";
 import type { Author } from "../../types";
-import { CardFollowers } from "./CardFollowers";
+import { CardFollowers } from "../../components/Profile/CardFollowers";
 
 interface Props {
   type: "followers" | "following";

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { type CreateNewAccount } from "../../store/user/userService";
 import { createNewAccount } from "../../store/user/userThunks";
 import { useAppDispatch, useAppSelector } from "../../store";
-import { LoginScreen } from "./LoginScreen";
+import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import toast from "react-hot-toast";
 import { Welcome } from "./Welcome";
 import { followProfileThunk } from "../../store/profile/profileThunks";
@@ -215,7 +215,7 @@ export function NewAccount() {
           </div>
         </div>
       </div>
-      {isLoading && <LoginScreen type="newAccount" />}
+      {isLoading && <LoginLoadScreen type="newAccount" />}
       <div>{isWelcomeModal && <Welcome />}</div>
     </>
   );

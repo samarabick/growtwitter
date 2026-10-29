@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useAppSelector } from "../store/index";
-import { useLogout } from "../components/Logout";
+import { useLogout } from "../components/Log/logout";
 import { useState } from "react";
 import { NewTweetModal } from "../components/Tweet/Modais/NewTweetModal";
 import { NewTweet } from "../components/Tweet/NewTweet";
@@ -11,7 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import meowtter2 from "../assets/meowtter_2.png";
-import { LoginScreen } from "../pages/Login/LoginScreen";
+import { LoginLoadScreen } from "../components/Log/LoginLoadScreen";
 
 export function MainLayout() {
   const userLogged = useAppSelector((state) => state.user.user);
@@ -165,7 +165,7 @@ export function MainLayout() {
           <h1>menu lateral</h1>
         </aside>
         {/* Modal de carregamento logout */}
-        {isLoading && <LoginScreen type="logout" />}
+        {isLoading && <LoginLoadScreen type="logout" />}
       </div>
     </>
   );

@@ -5,7 +5,7 @@ interface Props {
   profileId: string;
 }
 
-export function FollowYou({ profileId }: Props) {
+export function FollowYouTag({ profileId }: Props) {
   const userLoggedProfile = useAppSelector((state) => state.user.profileUser);
 
   const userLoggedFollowersList: Author[] = userLoggedProfile.followers;
