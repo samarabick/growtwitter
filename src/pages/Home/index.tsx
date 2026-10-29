@@ -9,14 +9,14 @@ import { useNavigate } from "react-router-dom";
 
 export function Home() {
   const dispatch = useAppDispatch();
-  const userLogged = useAppSelector((state) => state.user.user);
+  const loggedUser = useAppSelector((state) => state.user.user);
   const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchFeed() {
       try {
         await dispatch(
-          fetchFollowingFeedThunk({ userToken: userLogged.token }),
+          fetchFollowingFeedThunk({ userToken: loggedUser.token }),
         ).unwrap();
       } catch (error) {
         toast.error(error as string);
@@ -29,8 +29,8 @@ export function Home() {
   useEffect(() => {
     dispatch(
       loadProfileUserLoggedThunk({
-        userId: userLogged.id,
-        userToken: userLogged.token,
+        userId: loggedUser.id,
+        userToken: loggedUser.token,
       }),
     );
   }, []);
@@ -40,7 +40,7 @@ export function Home() {
       <div>
         <Feed
           fetchFeed={() =>
-            dispatch(fetchFollowingFeedThunk({ userToken: userLogged.token }))
+            dispatch(fetchFollowingFeedThunk({ userToken: loggedUser.token }))
           }
           type="home"
         />

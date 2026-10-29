@@ -15,30 +15,30 @@ import { ReplyTweetModal } from "./Modais/ReplyTweetModal";
 
 interface Props {
   tweet: Tweet;
-  userToken: string;
-  userProfileId: string;
+  loggedUserToken: string;
+  profileOwnerId: string;
   isNotReply: boolean;
   type: string;
 }
 
 export function TweetsFeed({
   tweet,
-  userToken,
-  userProfileId,
+  loggedUserToken,
+  profileOwnerId,
   isNotReply,
   type,
 }: Props) {
   // Variáveis
   const dispatch = useAppDispatch();
-  const userLogged = useAppSelector((state) => state.user.user);
-  const userIdLogged = userLogged.id;
+  const loggedUser = useAppSelector((state) => state.user.user);
+  const loggedUserId = loggedUser.id;
   const likesTotal: number = tweet.likes.length;
   const arrayLikes: Like[] = tweet.likes;
   const isDeleting = useAppSelector((state) => state.feed.isDeletingTweet);
 
   // Verifica se o usuário logado está na lista de likes do tweet
   const userLiked = arrayLikes.some((item: Like) => {
-    return item.author.id === userIdLogged;
+    return item.author.id === loggedUserId;
   });
 
   // Se o usuário logado já curtiu, descurte
@@ -50,8 +50,8 @@ export function TweetsFeed({
       await dispatch(
         unlikeTweetThunk({
           tweetId: tweet.id,
-          userToken: userToken,
-          userId: userProfileId,
+          userToken: loggedUserToken,
+          userId: profileOwnerId,
           type: type,
         }),
       );
@@ -59,8 +59,8 @@ export function TweetsFeed({
       await dispatch(
         likeTweetThunk({
           tweetId: tweet.id,
-          userToken: userToken,
-          userId: userProfileId,
+          userToken: loggedUserToken,
+          userId: profileOwnerId,
           type: type,
         }),
       );
@@ -81,8 +81,8 @@ export function TweetsFeed({
     await dispatch(
       deleteTweetThunk({
         tweetId: tweet.id,
-        userToken: userToken,
-        userId: userProfileId,
+        userToken: loggedUserToken,
+        userId: profileOwnerId,
         type: type,
       }),
     ).unwrap();
@@ -168,8 +168,9 @@ export function TweetsFeed({
           </button>
 
           {/* Excluir */}
+          {/* Somente aparece se o usuário logado é igual ao ID do author do tweet  */}
 
-          {tweet.author.id === userLogged.id && (
+          {tweet.author.id === loggedUser.id && (
             <button title="Excluir">
               <TrashIcon
                 className="size-4.5 inline"
@@ -205,11 +206,11 @@ export function TweetsFeed({
           <div>
             <ReplyTweetModal
               tweet={tweet}
-              userToken={userToken}
-              userId={userProfileId}
-              userImage={userLogged.image}
+              loggedUserToken={loggedUserToken}
+              profileOwnerId={profileOwnerId}
+              loggedUserImage={loggedUser.image}
               isReplyModalOpen={isReplyModalOpen}
-              closeReplyModal={closeReplyModal}
+              closeReplyTweetModal={closeReplyModal}
               type={type}
             />
           </div>
@@ -223,8 +224,8 @@ export function TweetsFeed({
             tweet.replies.map((reply) => (
               <TweetsFeed
                 tweet={reply}
-                userToken={userToken}
-                userProfileId={userProfileId}
+                loggedUserToken={loggedUserToken}
+                profileOwnerId={profileOwnerId}
                 isNotReply={false}
                 type={type}
               />

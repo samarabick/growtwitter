@@ -149,7 +149,10 @@ export function MainLayout() {
           {/* Novo tweet  */}
           {location === "/home" && (
             <div className="not-xl:hidden justify-self-center py-5 ">
-              <NewTweet onSubmit={closeNewTweetModal} type={location} />
+              <NewTweet
+                closeNewTweetModal={closeNewTweetModal}
+                type={location}
+              />
             </div>
           )}
           <div>

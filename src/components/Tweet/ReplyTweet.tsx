@@ -3,20 +3,20 @@ import { replyTweetThunk } from "../../store/tweet/tweetThunks";
 import { useAppDispatch } from "../../store";
 interface Props {
   tweetId: string;
-  userToken: string;
-  userImage: string | undefined;
-  userId: string;
+  loggedUserToken: string;
+  loggedUserImage: string | undefined;
+  profileOwnerId: string;
   type: string;
-  onSubmit: () => void;
+  closeReplyTweetModal: () => void;
 }
 
 export function ReplyTweet({
   tweetId,
-  userToken,
-  userId,
+  loggedUserToken,
+  profileOwnerId,
   type,
-  userImage,
-  onSubmit,
+  loggedUserImage,
+  closeReplyTweetModal,
 }: Props) {
   // Variáveis
   const [text, setText] = useState("");
@@ -27,7 +27,7 @@ export function ReplyTweet({
       <div className="flex">
         <div className="mx-2">
           <img
-            src={userImage}
+            src={loggedUserImage}
             alt=""
             className="img-profile tweet-profile-pic inline"
           />
@@ -48,13 +48,13 @@ export function ReplyTweet({
               replyTweetThunk({
                 content: text,
                 tweetId: tweetId,
-                userToken: userToken,
-                userId: userId,
+                userToken: loggedUserToken,
+                userId: profileOwnerId,
                 type: type,
               }),
             );
             setText("");
-            onSubmit();
+            closeReplyTweetModal();
           }}
         >
           Tweetar

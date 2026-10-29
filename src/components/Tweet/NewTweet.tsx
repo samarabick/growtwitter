@@ -8,10 +8,10 @@ import { useParams } from "react-router-dom";
 
 interface Props {
   type: string;
-  onSubmit: () => void;
+  closeNewTweetModal: () => void;
 }
 
-export function NewTweet({ onSubmit, type }: Props) {
+export function NewTweet({ closeNewTweetModal, type }: Props) {
   // Variáveis
   const [text, setText] = useState("");
   const userLogged = useAppSelector((state) => state.user.user);
@@ -20,10 +20,12 @@ export function NewTweet({ onSubmit, type }: Props) {
   const userProfileId = params.id!;
   const dispatch = useAppDispatch();
 
+  // Estado do loading ao postar um novo Tweet
   const [isLoading, setIsLoading] = useState(false);
 
   return (
     <>
+      {/* Loading do novo Tweet  */}
       {isLoading ? (
         <div className="px-3 h-3 justify-center grid">
           <Zoomies
@@ -69,7 +71,7 @@ export function NewTweet({ onSubmit, type }: Props) {
             );
 
             setText("");
-            onSubmit();
+            closeNewTweetModal();
             setIsLoading(false);
           }}
         >

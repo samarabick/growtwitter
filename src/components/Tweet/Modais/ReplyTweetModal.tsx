@@ -5,27 +5,27 @@ import { TweetsFeed } from "../TweetFeed";
 
 interface Props {
   tweet: Tweet;
-  userToken: string;
-  userId: string;
-  userImage: string | undefined;
+  loggedUserToken: string;
+  profileOwnerId: string;
+  loggedUserImage: string | undefined;
   isReplyModalOpen: boolean;
-  closeReplyModal: () => void;
+  closeReplyTweetModal: () => void;
   type: string;
 }
 export function ReplyTweetModal({
   tweet,
-  userToken,
-  userId,
-  userImage,
+  loggedUserToken,
+  profileOwnerId,
+  loggedUserImage,
   isReplyModalOpen,
-  closeReplyModal,
+  closeReplyTweetModal,
   type,
 }: Props) {
   return (
     <>
       <Dialog
         open={isReplyModalOpen}
-        onClose={() => closeReplyModal()}
+        onClose={() => closeReplyTweetModal()}
         className="relative z-50"
       >
         <div className="fixed inset-0 flex w-screen items-center justify-center p-4 backdrop-blur-[2px] bg-black/10">
@@ -34,8 +34,8 @@ export function ReplyTweetModal({
               <div>
                 <TweetsFeed
                   tweet={tweet}
-                  userToken={userToken}
-                  userId={userId}
+                  loggedUserToken={loggedUserToken}
+                  profileOwnerId={profileOwnerId}
                   isNotReply={true}
                   type={type}
                 />
@@ -47,10 +47,10 @@ export function ReplyTweetModal({
               <div>
                 <ReplyTweet
                   tweetId={tweet.id}
-                  userToken={userToken}
-                  userImage={userImage}
-                  onSubmit={closeReplyModal}
-                  userId={userId}
+                  loggedUserToken={loggedUserToken}
+                  loggedUserImage={loggedUserImage}
+                  closeReplyTweetModal={closeReplyTweetModal}
+                  profileOwnerId={profileOwnerId}
                   type={type}
                 />
               </div>
@@ -59,7 +59,7 @@ export function ReplyTweetModal({
             <div className="flex gap-4">
               <button
                 className="text-gray-500 absolute top-3 left-5 text-xl"
-                onClick={() => closeReplyModal()}
+                onClick={() => closeReplyTweetModal()}
               >
                 x
               </button>

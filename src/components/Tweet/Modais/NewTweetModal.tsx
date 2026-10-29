@@ -23,9 +23,12 @@ export function NewTweetModal({
           <DialogPanel className="relative max-w-3xl max space-y-6 modal">
             <Description>
               {type === "/home" ? (
-                <NewTweet onSubmit={closeNewTweetModal} type="/home" />
+                <NewTweet
+                  closeNewTweetModal={closeNewTweetModal}
+                  type="/home"
+                />
               ) : (
-                <NewTweet onSubmit={closeNewTweetModal} type={type} />
+                <NewTweet closeNewTweetModal={closeNewTweetModal} type={type} />
               )}
             </Description>
             {/* Botão de fechar modal  */}
