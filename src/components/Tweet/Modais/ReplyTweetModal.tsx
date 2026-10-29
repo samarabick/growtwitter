@@ -5,7 +5,7 @@ import { TweetsFeed } from "../TweetFeed";
 
 interface Props {
   tweet: Tweet;
-  loggedUserToken: string;
+  loggedloggedUserToken: string;
   profileOwnerId: string;
   loggedUserImage: string | undefined;
   isReplyModalOpen: boolean;
@@ -14,7 +14,7 @@ interface Props {
 }
 export function ReplyTweetModal({
   tweet,
-  loggedUserToken,
+  loggedloggedUserToken,
   profileOwnerId,
   loggedUserImage,
   isReplyModalOpen,
@@ -34,7 +34,7 @@ export function ReplyTweetModal({
               <div>
                 <TweetsFeed
                   tweet={tweet}
-                  loggedUserToken={loggedUserToken}
+                  loggedloggedUserToken={loggedloggedUserToken}
                   profileOwnerId={profileOwnerId}
                   isNotReply={true}
                   type={type}
@@ -47,7 +47,7 @@ export function ReplyTweetModal({
               <div>
                 <ReplyTweet
                   tweetId={tweet.id}
-                  loggedUserToken={loggedUserToken}
+                  loggedloggedUserToken={loggedloggedUserToken}
                   loggedUserImage={loggedUserImage}
                   closeReplyTweetModal={closeReplyTweetModal}
                   profileOwnerId={profileOwnerId}

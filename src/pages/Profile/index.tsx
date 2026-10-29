@@ -30,7 +30,7 @@ export function Profile() {
       try {
         await dispatch(
           loadProfileThunk({
-            userLoggedToken: userLogged.token,
+            loggedloggedUserToken: userLogged.token,
             profileOwnerId: profileOwnerId,
           }),
         ).unwrap();
@@ -47,13 +47,13 @@ export function Profile() {
     dispatch(
       loadProfileUserLoggedThunk({
         profileOwnerId: userLogged.id,
-        userLoggedToken: userLogged.token,
+        loggedloggedUserToken: userLogged.token,
       }),
     );
     dispatch(
       fetchProfileFeedThunk({
-        userToken: userLogged.token,
-        userId: profileOwnerId,
+        loggedloggedUserToken: userLogged.token,
+        profileOwnerId: profileOwnerId,
       }),
     );
   }, [userLogged.token]);
@@ -192,8 +192,8 @@ export function Profile() {
           fetchFeed={() =>
             dispatch(
               fetchProfileFeedThunk({
-                userToken: userLogged.token,
-                userId: profileOwnerId,
+                loggedloggedUserToken: userLogged.token,
+                profileOwnerId: profileOwnerId,
               }),
             )
           }

@@ -15,7 +15,7 @@ import { ReplyTweetModal } from "./Modais/ReplyTweetModal";
 
 interface Props {
   tweet: Tweet;
-  loggedUserToken: string;
+  loggedloggedUserToken: string;
   profileOwnerId: string;
   isNotReply: boolean;
   type: string;
@@ -23,7 +23,7 @@ interface Props {
 
 export function TweetsFeed({
   tweet,
-  loggedUserToken,
+  loggedloggedUserToken,
   profileOwnerId,
   isNotReply,
   type,
@@ -50,8 +50,8 @@ export function TweetsFeed({
       await dispatch(
         unlikeTweetThunk({
           tweetId: tweet.id,
-          userToken: loggedUserToken,
-          userId: profileOwnerId,
+          loggedloggedUserToken: loggedloggedUserToken,
+          profileOwnerId: profileOwnerId,
           type: type,
         }),
       );
@@ -59,8 +59,8 @@ export function TweetsFeed({
       await dispatch(
         likeTweetThunk({
           tweetId: tweet.id,
-          userToken: loggedUserToken,
-          userId: profileOwnerId,
+          loggedloggedUserToken: loggedloggedUserToken,
+          profileOwnerId: profileOwnerId,
           type: type,
         }),
       );
@@ -81,8 +81,8 @@ export function TweetsFeed({
     await dispatch(
       deleteTweetThunk({
         tweetId: tweet.id,
-        userToken: loggedUserToken,
-        userId: profileOwnerId,
+        loggedloggedUserToken: loggedloggedUserToken,
+        profileOwnerId: profileOwnerId,
         type: type,
       }),
     ).unwrap();
@@ -206,7 +206,7 @@ export function TweetsFeed({
           <div>
             <ReplyTweetModal
               tweet={tweet}
-              loggedUserToken={loggedUserToken}
+              loggedloggedUserToken={loggedloggedUserToken}
               profileOwnerId={profileOwnerId}
               loggedUserImage={loggedUser.image}
               isReplyModalOpen={isReplyModalOpen}
@@ -224,7 +224,7 @@ export function TweetsFeed({
             tweet.replies.map((reply) => (
               <TweetsFeed
                 tweet={reply}
-                loggedUserToken={loggedUserToken}
+                loggedloggedUserToken={loggedloggedUserToken}
                 profileOwnerId={profileOwnerId}
                 isNotReply={false}
                 type={type}

@@ -15,7 +15,6 @@ export function NewTweet({ closeNewTweetModal, type }: Props) {
   // Variáveis
   const [text, setText] = useState("");
   const userLogged = useAppSelector((state) => state.user.user);
-  const userToken = userLogged.token;
   const params = useParams();
   const userProfileId = params.id!;
   const dispatch = useAppDispatch();
@@ -64,7 +63,7 @@ export function NewTweet({ closeNewTweetModal, type }: Props) {
             await dispatch(
               createTweetThunk({
                 contentTweet: text,
-                userToken: userToken,
+                loggedloggedUserToken: userLogged.token,
                 userId: userProfileId,
                 type: type,
               }),

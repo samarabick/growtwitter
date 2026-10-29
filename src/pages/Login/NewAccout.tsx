@@ -72,7 +72,7 @@ export function NewAccount() {
     async function followSamara() {
       await dispatch(
         followProfileThunk({
-          userLoggedToken: userCreated.token,
+          loggedloggedUserToken: userCreated.token,
           profileOwnerId: "5323bed9-6289-41c3-9e28-f03213bbdeeb",
           userLoggedId: userCreated.id,
         }),

@@ -3,10 +3,13 @@ import axios from "axios";
 
 export interface TweetProps {
   tweetId: string;
-  userToken: string;
+  loggedloggedUserToken: string;
 }
 
-export async function likeTweet({ tweetId, userToken }: TweetProps) {
+export async function likeTweet({
+  tweetId,
+  loggedloggedUserToken,
+}: TweetProps) {
   try {
     const result = await axios.post(
       "https://growtwitter-api-dny6.onrender.com/likes",
@@ -15,7 +18,7 @@ export async function likeTweet({ tweetId, userToken }: TweetProps) {
       },
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedloggedUserToken}`,
         },
       },
     );
@@ -25,13 +28,16 @@ export async function likeTweet({ tweetId, userToken }: TweetProps) {
   }
 }
 
-export async function unlikeTweet({ tweetId, userToken }: TweetProps) {
+export async function unlikeTweet({
+  tweetId,
+  loggedloggedUserToken,
+}: TweetProps) {
   try {
     const result = await axios.delete(
       "https://growtwitter-api-dny6.onrender.com/likes",
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedloggedUserToken}`,
         },
         data: {
           tweetId: tweetId,
@@ -44,13 +50,16 @@ export async function unlikeTweet({ tweetId, userToken }: TweetProps) {
   }
 }
 
-export async function deleteTweet({ tweetId, userToken }: TweetProps) {
+export async function deleteTweet({
+  tweetId,
+  loggedloggedUserToken,
+}: TweetProps) {
   try {
     await axios.delete(
       `https://growtwitter-api-dny6.onrender.com/tweets/${tweetId}`,
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedloggedUserToken}`,
         },
       },
     );
@@ -61,12 +70,12 @@ export async function deleteTweet({ tweetId, userToken }: TweetProps) {
 
 export interface CreateTweetProps {
   contentTweet: string;
-  userToken: string;
+  loggedloggedUserToken: string;
 }
 
 export async function createTweet({
   contentTweet,
-  userToken,
+  loggedloggedUserToken,
 }: CreateTweetProps) {
   try {
     await axios.post(
@@ -76,7 +85,7 @@ export async function createTweet({
       },
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedloggedUserToken}`,
         },
       },
     );
@@ -88,13 +97,13 @@ export async function createTweet({
 export interface ReplyTweetProps {
   content: string;
   tweetId: string;
-  userToken: string;
+  loggedUserToken: string;
 }
 
 export async function replyTweet({
   content,
   tweetId,
-  userToken,
+  loggedUserToken,
 }: ReplyTweetProps) {
   try {
     await axios.post(
@@ -105,7 +114,7 @@ export async function replyTweet({
       },
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -116,16 +125,16 @@ export async function replyTweet({
 
 export interface FetchProps {
   route: string;
-  userToken: string;
+  loggedUserToken: string;
 }
 
-export async function getFollowingFeed(userToken: string) {
+export async function getFollowingFeed(loggedUserToken: string) {
   try {
     const result = await axios.get(
       "https://growtwitter-api-dny6.onrender.com/feed",
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );
@@ -137,12 +146,12 @@ export async function getFollowingFeed(userToken: string) {
 }
 
 export interface getProfileFeedProps {
-  userToken: string;
+  loggedUserToken: string;
   userId: string;
 }
 
 export async function getProfileFeed({
-  userToken,
+  loggedUserToken,
   userId,
 }: getProfileFeedProps) {
   try {
@@ -150,7 +159,7 @@ export async function getProfileFeed({
       `https://growtwitter-api-dny6.onrender.com/users/${userId}/tweets`,
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${loggedUserToken}`,
         },
       },
     );

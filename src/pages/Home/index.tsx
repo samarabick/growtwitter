@@ -16,7 +16,7 @@ export function Home() {
     async function fetchFeed() {
       try {
         await dispatch(
-          fetchFollowingFeedThunk({ userToken: loggedUser.token }),
+          fetchFollowingFeedThunk({ loggedloggedUserToken: loggedUser.token }),
         ).unwrap();
       } catch (error) {
         toast.error(error as string);
@@ -30,7 +30,7 @@ export function Home() {
     dispatch(
       loadProfileUserLoggedThunk({
         profileOwnerId: loggedUser.id,
-        userLoggedToken: loggedUser.token,
+        loggedloggedUserToken: loggedUser.token,
       }),
     );
   }, []);
@@ -40,7 +40,11 @@ export function Home() {
       <div>
         <Feed
           fetchFeed={() =>
-            dispatch(fetchFollowingFeedThunk({ userToken: loggedUser.token }))
+            dispatch(
+              fetchFollowingFeedThunk({
+                loggedloggedUserToken: loggedUser.token,
+              }),
+            )
           }
           type="home"
         />

@@ -28,7 +28,7 @@ export function Feed({ fetchFeed, type }: Props) {
     fetchFeed();
   }, [loggedUser.token, profileOwnerId]);
 
-  // Redireciona para tela de login quando o userToken for vazio
+  // Redireciona para tela de login quando o loggedUserToken for vazio
   useEffect(() => {
     if (loggedUser.token === "") {
       navigate("/");
@@ -64,7 +64,7 @@ export function Feed({ fetchFeed, type }: Props) {
               <div className="shadow-b-md border-t border-tututu ">
                 <TweetsFeed
                   tweet={tweet}
-                  loggedUserToken={loggedUser.token}
+                  loggedloggedUserToken={loggedUser.token}
                   profileOwnerId={profileOwnerId}
                   isNotReply={true}
                   type={type}
