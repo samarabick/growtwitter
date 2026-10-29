@@ -19,19 +19,23 @@ export function FollowUnfollow({
   userLoggedProfile,
   userLogged,
 }: Props) {
-  const followingUserArray = userLoggedProfile.following;
+  // Lista de seguindo do usuário logado
+  const userFollowingArray = userLoggedProfile.following;
 
-  const userFollow = followingUserArray.some(
+  // Verifica se o usuário logado segue o perfil
+  const userFollow = userFollowingArray.some(
     (following: Profile) => following.id === profile.id,
   );
   const dispatch = useAppDispatch();
 
+  // Estado do modal de unfollow
   const [isUnfollowModalOpen, setIsUnfollowModalOpen] = useState(false);
 
   function closeUnfollowModal() {
     setIsUnfollowModalOpen(false);
   }
 
+  // Função para seguir
   async function handleFollowButton() {
     if (userFollow) {
       setIsUnfollowModalOpen(true);
@@ -50,6 +54,7 @@ export function FollowUnfollow({
     }
   }
 
+  // Função para deixar de seguir
   async function confirmUnfollowModal() {
     try {
       await dispatch(

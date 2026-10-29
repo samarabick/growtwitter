@@ -2,9 +2,10 @@ import { TailChase } from "ldrs/react";
 import "ldrs/react/TailChase.css";
 
 import logo from "../../assets/logo_meowtter.png";
+import type { Loading } from "../../types";
 
 interface Props {
-  type: string;
+  type: Loading;
 }
 
 export function LoginScreen({ type }: Props) {

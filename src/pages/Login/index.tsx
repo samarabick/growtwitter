@@ -22,8 +22,10 @@ export function Login() {
 
   const dispatch = useAppDispatch();
 
+  // Estado do loading de login
   const [isLoading, setIsLoading] = useState(false);
 
+  // Função para realizar o login
   async function handleLogin({ username, password }: LoginProps) {
     setIsLoading(true);
     try {
@@ -42,6 +44,7 @@ export function Login() {
     }
   }
 
+  //Mostrar/ocultar senha
   const [hiddenPassword, setHiddenPassowrd] = useState(true);
 
   return (

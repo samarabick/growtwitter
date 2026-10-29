@@ -14,18 +14,20 @@ import meowtter2 from "../assets/meowtter_2.png";
 import { LoginScreen } from "../pages/Login/LoginScreen";
 
 export function MainLayout() {
-  const user = useAppSelector((state) => state.user.user);
-  const userId = user.id;
+  const userLogged = useAppSelector((state) => state.user.user);
 
+  // Estado do modal de novo tweet
   const [isNewTweetModalOpen, setIsNewTweetModalOpen] = useState(false);
 
   function closeNewTweetModal() {
     setIsNewTweetModalOpen(false);
   }
 
+  // Estado do loading
   const [isLoading, setIsLoading] = useState(false);
   const logout = useLogout();
 
+  // Função para sair
   function handleLogout() {
     setIsLoading(true);
 
@@ -86,8 +88,8 @@ export function MainLayout() {
               )}
             </div>
             <div>
-              {location === `/profile/${userId}` ? (
-                <Link to={`/profile/${userId}`}>
+              {location === `/profile/${userLogged.id}` ? (
+                <Link to={`/profile/${userLogged.id}`}>
                   <UserIcon
                     weight="fill"
                     className="inline size-4.5 text-cupid fill-current"
@@ -97,7 +99,7 @@ export function MainLayout() {
                   </p>
                 </Link>
               ) : (
-                <Link to={`/profile/${userId}`}>
+                <Link to={`/profile/${userLogged.id}`}>
                   <UserIcon className="inline size-4.5" />
                   <p className="inline align-middle">Perfil</p>
                 </Link>
@@ -117,12 +119,12 @@ export function MainLayout() {
             <Menu>
               <MenuButton className="flex">
                 <img
-                  src={user.image}
+                  src={userLogged.image}
                   alt=""
                   className="mainLayout-profile-pic img-profile mx-1"
                 />
                 <span>@</span>
-                {user.username}
+                {userLogged.username}
               </MenuButton>
               <MenuItems anchor="top">
                 <div className="rounded-4xl btn-confirm px-2 text-white">

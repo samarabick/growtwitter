@@ -12,6 +12,7 @@ import type { UserProfile } from "../../types";
 import toast from "react-hot-toast";
 
 export function Profile() {
+  // Variáveis
   const params = useParams();
   const profileId = params.id!;
   const userLogged = useAppSelector((state) => state.user.user);
@@ -52,7 +53,6 @@ export function Profile() {
   }, [userLogged.token]);
 
   // Variáveis utilizadas no componente
-
   const totalFollowers = profile.followers.length;
   const numFollowing: number = profile.following.length;
   const totalPosts = useAppSelector((state) => state.feed.profile.length);
@@ -152,7 +152,7 @@ export function Profile() {
               </div>
               <div className="flex">
                 <p className="font-bold text-xl">{profile.name}</p>
-                <FollowYou profile={profile.id} />
+                <FollowYou profileId={profile.id} />
               </div>
               <div>
                 <p className="text-sm">@{profile.username}</p>

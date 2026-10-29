@@ -4,7 +4,7 @@ import type { Author } from "../../types";
 import { CardFollowers } from "./CardFollowers";
 
 interface Props {
-  type: string;
+  type: "followers" | "following";
 }
 
 export function Followers({ type }: Props) {

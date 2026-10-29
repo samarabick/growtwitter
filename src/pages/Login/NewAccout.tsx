@@ -17,18 +17,26 @@ interface NewUser {
 
 export function NewAccount() {
   const dispatch = useAppDispatch();
-  const [isLoading, setIsLoading] = useState(false);
+
   const [newUser, setNewUser] = useState<NewUser>({
     name: "",
     username: "",
     password: "",
   });
 
+  // Estado do loading
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Estado do formulário (se já foi enviado pelo menos 1 vez)
   const [sentForm, setSentForm] = useState(false);
+
+  // Estado de uso do username
   const [usingUsername, setUsingUsername] = useState(false);
 
+  // Estado do modal de Welcome
   const isWelcomeModal = useAppSelector((state) => state.user.isWelcomeModal);
 
+  // Função para criar a nova conta
   async function handleCreate({
     name,
     username,
@@ -56,8 +64,10 @@ export function NewAccount() {
     }
   }
 
+  // Usuário criado
   const userCreated = useAppSelector((state) => state.user.user);
 
+  // Função para seguir meu perfil automaticamente quando a nova conta for criada
   useEffect(() => {
     async function followSamara() {
       await dispatch(

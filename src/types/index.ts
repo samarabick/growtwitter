@@ -1,4 +1,8 @@
-// User logged
+export type Feed = "profile" | "home" | "logout";
+
+export type Loading = "login" | "newAccount" | "logout";
+
+// Logged User
 export type User = {
   username: string;
   id: string;
@@ -12,7 +16,7 @@ export type Profile = {
   image?: string;
 };
 
-// User Profile
+// Owner Profile
 
 export type UserProfile = {
   followers: Author[];

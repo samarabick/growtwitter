@@ -2,22 +2,22 @@ import { useAppSelector } from "../../store";
 import type { Author } from "../../types";
 
 interface Props {
-  profile: string;
+  profileId: string;
 }
 
-export function FollowYou({ profile }: Props) {
+export function FollowYou({ profileId }: Props) {
   const userLoggedProfile = useAppSelector((state) => state.user.profileUser);
 
-  const followersList: Author[] = userLoggedProfile.followers;
+  const userLoggedFollowersList: Author[] = userLoggedProfile.followers;
 
-  const userIsFolloing = followersList.some((follower) => {
-    return follower.id === profile;
+  const userIsFollowing = userLoggedFollowersList.some((follower) => {
+    return follower.id === profileId;
   });
 
   return (
     <>
       <div>
-        {userIsFolloing && (
+        {userIsFollowing && (
           <>
             <p className="select-none text-azalea border rounded-3xl m-1 px-1 text-sm bg-tututu2">
               Segue Você

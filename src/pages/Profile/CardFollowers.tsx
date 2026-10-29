@@ -47,7 +47,7 @@ export function CardFollowers({ profile }: Props) {
                 {`@${profile.username}`}
               </Link>
               <div className="">
-                <FollowYou profile={profile.id} />
+                <FollowYou profileId={profile.id} />
               </div>
             </div>
           </div>
