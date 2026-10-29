@@ -14,7 +14,7 @@ import toast from "react-hot-toast";
 export function Profile() {
   // Variáveis
   const params = useParams();
-  const profileId = params.id!;
+  const profileOwnerId = params.id!;
   const userLogged = useAppSelector((state) => state.user.user);
   const navigate = useNavigate();
   const profile: UserProfile = useAppSelector((state) => state.profile);
@@ -29,7 +29,10 @@ export function Profile() {
     async function loadProfile() {
       try {
         await dispatch(
-          loadProfileThunk({ userToken: userLogged.token, userId: profileId }),
+          loadProfileThunk({
+            userLoggedToken: userLogged.token,
+            profileOwnerId: profileOwnerId,
+          }),
         ).unwrap();
       } catch (error) {
         toast.error(error as string);
@@ -37,18 +40,21 @@ export function Profile() {
       }
     }
     loadProfile();
-  }, [profileId]);
+  }, [profileOwnerId]);
 
   // Carregar perfil do usuário logado
   useEffect(() => {
     dispatch(
       loadProfileUserLoggedThunk({
-        userId: userLogged.id,
-        userToken: userLogged.token,
+        profileOwnerId: userLogged.id,
+        userLoggedToken: userLogged.token,
       }),
     );
     dispatch(
-      fetchProfileFeedThunk({ userToken: userLogged.token, userId: profileId }),
+      fetchProfileFeedThunk({
+        userToken: userLogged.token,
+        userId: profileOwnerId,
+      }),
     );
   }, [userLogged.token]);
 
@@ -92,12 +98,15 @@ export function Profile() {
           </div>
           <div className="px-5 blur-xs">
             <div className="flex mb-1">
-              <Link to={`/profile/${profileId}/followers`} className="text-sm">
+              <Link
+                to={`/profile/${profileOwnerId}/followers`}
+                className="text-sm"
+              >
                 {totalFollowers}
                 <span className="text-gray-400 text-sm"> Seguidores</span>
               </Link>
               <Link
-                to={`/profile/${profileId}/following`}
+                to={`/profile/${profileOwnerId}/following`}
                 className="text-sm mx-2"
               >
                 {numFollowing}
@@ -159,14 +168,14 @@ export function Profile() {
               </div>
               <div className="flex mb-1">
                 <Link
-                  to={`/profile/${profileId}/followers`}
+                  to={`/profile/${profileOwnerId}/followers`}
                   className="text-sm"
                 >
                   {totalFollowers}
                   <span className="text-gray-400 text-sm"> Seguidores</span>
                 </Link>
                 <Link
-                  to={`/profile/${profileId}/following`}
+                  to={`/profile/${profileOwnerId}/following`}
                   className="text-sm mx-2"
                 >
                   {numFollowing}
@@ -184,7 +193,7 @@ export function Profile() {
             dispatch(
               fetchProfileFeedThunk({
                 userToken: userLogged.token,
-                userId: profileId,
+                userId: profileOwnerId,
               }),
             )
           }

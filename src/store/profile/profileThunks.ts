@@ -12,13 +12,13 @@ import axios from "axios";
 export const loadProfileThunk = createAsyncThunk(
   "profile/loadProfile",
   async (
-    { userToken, userId }: GetProfileProps,
+    { userLoggedToken, profileOwnerId }: GetProfileProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const profile = await getProfileService({
-        userToken: userToken,
-        userId: userId,
+        userLoggedToken: userLoggedToken,
+        profileOwnerId: profileOwnerId,
       });
       dispatch(getProfileSlice(profile));
     } catch (error) {
@@ -30,32 +30,37 @@ export const loadProfileThunk = createAsyncThunk(
 );
 
 interface FollowUnfollowProps {
-  userToken: string;
-  userId: string;
+  userLoggedToken: string;
+  profileOwnerId: string;
   userLoggedId: string;
 }
 
 export const followProfileThunk = createAsyncThunk(
   "profile/followProfile",
   async (
-    { userToken, userId, userLoggedId }: FollowUnfollowProps,
+    { userLoggedToken, profileOwnerId, userLoggedId }: FollowUnfollowProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const result = await followProfileService({
-        userToken: userToken,
-        userId: userId,
+        userLoggedToken: userLoggedToken,
+        profileOwnerId: profileOwnerId,
       });
       dispatch(
         loadProfileUserLoggedThunk({
-          userId: userLoggedId,
-          userToken: userToken,
+          profileOwnerId: userLoggedId,
+          userLoggedToken: userLoggedToken,
         }),
       );
       return result;
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        dispatch(loadProfileThunk({ userId: userId, userToken: userToken }));
+        dispatch(
+          loadProfileThunk({
+            profileOwnerId: profileOwnerId,
+            userLoggedToken: userLoggedToken,
+          }),
+        );
         return rejectWithValue("Não foi possível seguir. Tente novamente.");
       }
     }
@@ -65,24 +70,29 @@ export const followProfileThunk = createAsyncThunk(
 export const unfollowProfileThunk = createAsyncThunk(
   "profile/unfollowProfile",
   async (
-    { userToken, userId, userLoggedId }: FollowUnfollowProps,
+    { userLoggedToken, profileOwnerId, userLoggedId }: FollowUnfollowProps,
     { dispatch, rejectWithValue },
   ) => {
     try {
       const result = await unfollowProfileService({
-        userToken: userToken,
-        userId: userId,
+        userLoggedToken: userLoggedToken,
+        profileOwnerId: profileOwnerId,
       });
       dispatch(
         loadProfileUserLoggedThunk({
-          userId: userLoggedId,
-          userToken: userToken,
+          profileOwnerId: userLoggedId,
+          userLoggedToken: userLoggedToken,
         }),
       );
       return result;
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        dispatch(loadProfileThunk({ userId: userId, userToken: userToken }));
+        dispatch(
+          loadProfileThunk({
+            profileOwnerId: profileOwnerId,
+            userLoggedToken: userLoggedToken,
+          }),
+        );
         return rejectWithValue(
           "Não foi possível deixar de seguir. Tente novamente.",
         );

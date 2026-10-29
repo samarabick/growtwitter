@@ -29,8 +29,8 @@ export function Home() {
   useEffect(() => {
     dispatch(
       loadProfileUserLoggedThunk({
-        userId: loggedUser.id,
-        userToken: loggedUser.token,
+        profileOwnerId: loggedUser.id,
+        userLoggedToken: loggedUser.token,
       }),
     );
   }, []);

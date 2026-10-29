@@ -43,8 +43,8 @@ export function FollowUnfollow({
       try {
         await dispatch(
           followProfileThunk({
-            userToken: userLogged.token,
-            userId: profile.id,
+            userLoggedToken: userLogged.token,
+            profileOwnerId: profile.id,
             userLoggedId: userLogged.id,
           }),
         );
@@ -59,8 +59,8 @@ export function FollowUnfollow({
     try {
       await dispatch(
         unfollowProfileThunk({
-          userToken: userLogged.token,
-          userId: profile.id,
+          userLoggedToken: userLogged.token,
+          profileOwnerId: profile.id,
           userLoggedId: userLogged.id,
         }),
       );

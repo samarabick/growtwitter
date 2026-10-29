@@ -1,17 +1,20 @@
 import axios from "axios";
 
 export interface GetProfileProps {
-  userToken: string;
-  userId: string;
+  userLoggedToken: string;
+  profileOwnerId: string;
 }
 
-export async function getProfile({ userToken, userId }: GetProfileProps) {
+export async function getProfile({
+  userLoggedToken,
+  profileOwnerId,
+}: GetProfileProps) {
   try {
     const result = await axios.get(
-      `https://growtwitter-api-dny6.onrender.com/users/${userId}`,
+      `https://growtwitter-api-dny6.onrender.com/users/${profileOwnerId}`,
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${userLoggedToken}`,
         },
       },
     );
@@ -22,16 +25,19 @@ export async function getProfile({ userToken, userId }: GetProfileProps) {
   }
 }
 
-export async function followProfile({ userToken, userId }: GetProfileProps) {
+export async function followProfile({
+  userLoggedToken,
+  profileOwnerId,
+}: GetProfileProps) {
   try {
     const result = await axios.post(
       "https://growtwitter-api-dny6.onrender.com/followers",
       {
-        userId: userId,
+        userId: profileOwnerId,
       },
       {
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${userLoggedToken}`,
         },
       },
     );
@@ -42,16 +48,19 @@ export async function followProfile({ userToken, userId }: GetProfileProps) {
   }
 }
 
-export async function unfollowProfile({ userToken, userId }: GetProfileProps) {
+export async function unfollowProfile({
+  userLoggedToken,
+  profileOwnerId,
+}: GetProfileProps) {
   try {
     const result = await axios.delete(
       "https://growtwitter-api-dny6.onrender.com/followers",
       {
         data: {
-          userId: userId,
+          userId: profileOwnerId,
         },
         headers: {
-          Authorization: `Bearer ${userToken}`,
+          Authorization: `Bearer ${userLoggedToken}`,
         },
       },
     );
