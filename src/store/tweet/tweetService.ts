@@ -22,6 +22,7 @@ export async function likeTweet({ tweetId, loggedUserToken }: TweetProps) {
     return result.data;
   } catch (error) {
     console.log(error);
+    throw error;
   }
 }
 
@@ -41,6 +42,7 @@ export async function unlikeTweet({ tweetId, loggedUserToken }: TweetProps) {
     return result.data;
   } catch (error) {
     console.log(error);
+    throw error;
   }
 }
 
@@ -54,8 +56,9 @@ export async function deleteTweet({ tweetId, loggedUserToken }: TweetProps) {
         },
       },
     );
-  } catch {
-    alert("erro");
+  } catch (error) {
+    console.log(error);
+    throw error;
   }
 }
 
@@ -80,8 +83,9 @@ export async function createTweet({
         },
       },
     );
-  } catch {
-    alert("erro");
+  } catch (error) {
+    console.log(error);
+    throw error;
   }
 }
 
@@ -111,6 +115,7 @@ export async function replyTweet({
     );
   } catch (error) {
     console.log(error);
+    throw error;
   }
 }
 
@@ -157,5 +162,6 @@ export async function getProfileFeed({
     return result.data.data;
   } catch (error) {
     console.log(error);
+    throw error;
   }
 }

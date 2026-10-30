@@ -12,6 +12,7 @@ import {
 import { DeleteTweetModal } from "./Modais/DeleteTweetModal";
 import { ChatCircleIcon, HeartIcon, TrashIcon } from "@phosphor-icons/react";
 import { ReplyTweetModal } from "./Modais/ReplyTweetModal";
+import toast from "react-hot-toast";
 
 interface Props {
   tweet: Tweet;
@@ -47,23 +48,31 @@ export function TweetsFeed({
   // para atualizar quando houver um novo tweet, like, deslike
   async function handleLike() {
     if (userLiked) {
-      await dispatch(
-        unlikeTweetThunk({
-          tweetId: tweet.id,
-          loggedUserToken: loggedUserToken,
-          profileOwnerId: profileOwnerId,
-          type: type,
-        }),
-      );
+      try {
+        await dispatch(
+          unlikeTweetThunk({
+            tweetId: tweet.id,
+            loggedUserToken: loggedUserToken,
+            profileOwnerId: profileOwnerId,
+            type: type,
+          }),
+        ).unwrap();
+      } catch (error) {
+        toast.error(error as string);
+      }
     } else {
-      await dispatch(
-        likeTweetThunk({
-          tweetId: tweet.id,
-          loggedUserToken: loggedUserToken,
-          profileOwnerId: profileOwnerId,
-          type: type,
-        }),
-      );
+      try {
+        await dispatch(
+          likeTweetThunk({
+            tweetId: tweet.id,
+            loggedUserToken: loggedUserToken,
+            profileOwnerId: profileOwnerId,
+            type: type,
+          }),
+        ).unwrap();
+      } catch (error) {
+        toast.error(error as string);
+      }
     }
   }
 
@@ -78,14 +87,18 @@ export function TweetsFeed({
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   async function handleDelete() {
-    await dispatch(
-      deleteTweetThunk({
-        tweetId: tweet.id,
-        loggedUserToken: loggedUserToken,
-        profileOwnerId: profileOwnerId,
-        type: type,
-      }),
-    ).unwrap();
+    try {
+      await dispatch(
+        deleteTweetThunk({
+          tweetId: tweet.id,
+          loggedUserToken: loggedUserToken,
+          profileOwnerId: profileOwnerId,
+          type: type,
+        }),
+      ).unwrap();
+    } catch (error) {
+      toast.error(error as string);
+    }
   }
 
   function closeDeleteModal() {

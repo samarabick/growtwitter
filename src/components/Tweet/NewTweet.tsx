@@ -5,6 +5,7 @@ import { createTweetThunk } from "../../store/tweet/tweetThunks";
 import { Zoomies } from "ldrs/react";
 import "ldrs/react/Zoomies.css";
 import { useParams } from "react-router-dom";
+import toast from "react-hot-toast";
 
 interface Props {
   type: string;
@@ -21,6 +22,26 @@ export function NewTweet({ closeNewTweetModal, type }: Props) {
 
   // Estado do loading ao postar um novo Tweet
   const [isLoading, setIsLoading] = useState(false);
+
+  async function handleCreateNewTweet() {
+    try {
+      setIsLoading(true);
+      await dispatch(
+        createTweetThunk({
+          contentTweet: text,
+          loggedUserToken: userLogged.token,
+          userId: userProfileId,
+          type: type,
+        }),
+      ).unwrap();
+
+      setText("");
+      closeNewTweetModal();
+      setIsLoading(false);
+    } catch (error) {
+      toast.error(error as string);
+    }
+  }
 
   return (
     <>
@@ -58,21 +79,7 @@ export function NewTweet({ closeNewTweetModal, type }: Props) {
       <div className="flex justify-self-end justify-end w-110 2xl:w-150 mt-1">
         <button
           className="btn btn-primary text-white mt-1"
-          onClick={async () => {
-            setIsLoading(true);
-            await dispatch(
-              createTweetThunk({
-                contentTweet: text,
-                loggedUserToken: userLogged.token,
-                userId: userProfileId,
-                type: type,
-              }),
-            );
-
-            setText("");
-            closeNewTweetModal();
-            setIsLoading(false);
-          }}
+          onClick={() => handleCreateNewTweet()}
         >
           Tweetar
         </button>

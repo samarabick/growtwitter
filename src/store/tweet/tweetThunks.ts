@@ -46,13 +46,19 @@ export const fetchProfileFeedThunk = createAsyncThunk(
   "tweet/fetchTweetsProfile",
   async (
     { loggedUserToken, profileOwnerId }: fetchProfileFeedThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    const tweets = await getProfileFeedService({
-      loggedUserToken: loggedUserToken,
-      userId: profileOwnerId,
-    });
-    dispatch(getProfileFeedSlice(tweets));
+    try {
+      const tweets = await getProfileFeedService({
+        loggedUserToken: loggedUserToken,
+        userId: profileOwnerId,
+      });
+      dispatch(getProfileFeedSlice(tweets));
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        return rejectWithValue("Não foi possível buscar tweets");
+      }
+    }
   },
 );
 
@@ -67,31 +73,44 @@ export const deleteTweetThunk = createAsyncThunk(
   "tweet/deleteTweet",
   async (
     { tweetId, loggedUserToken, profileOwnerId, type }: DeleteTweetThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    await deleteTweetService({
-      tweetId,
-      loggedUserToken,
-    });
+    try {
+      await deleteTweetService({
+        tweetId,
+        loggedUserToken,
+      });
 
-    if (type === "home") {
-      dispatch(
-        fetchFollowingFeedThunk({
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
-    } else {
-      dispatch(
-        fetchProfileFeedThunk({
-          profileOwnerId: profileOwnerId,
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
+      if (type === "home") {
+        dispatch(
+          fetchFollowingFeedThunk({
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      } else {
+        dispatch(
+          fetchProfileFeedThunk({
+            profileOwnerId: profileOwnerId,
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      }
+
+      toast.success("Tweet excluído!");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 404) {
+          return rejectWithValue("Tweet não encontrado");
+        }
+        if (error.response?.status === 403) {
+          return rejectWithValue("Sem permissão para excluir");
+        } else {
+          return rejectWithValue("Não foi possível excluir");
+        }
+      }
     }
-
-    toast.success("Tweet excluído!");
   },
 );
 
@@ -106,30 +125,36 @@ export const createTweetThunk = createAsyncThunk(
   "tweet/createTweet",
   async (
     { contentTweet, loggedUserToken, userId, type }: CreateTweetThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    await createTweetService({
-      contentTweet: contentTweet,
-      loggedUserToken: loggedUserToken,
-    });
+    try {
+      await createTweetService({
+        contentTweet: contentTweet,
+        loggedUserToken: loggedUserToken,
+      });
 
-    if (type === "/home") {
-      dispatch(
-        fetchFollowingFeedThunk({
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
-    } else {
-      dispatch(
-        fetchProfileFeedThunk({
-          profileOwnerId: userId,
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
+      if (type === "/home") {
+        dispatch(
+          fetchFollowingFeedThunk({
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      } else {
+        dispatch(
+          fetchProfileFeedThunk({
+            profileOwnerId: userId,
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      }
+      toast.success("Tweet postado!");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        return rejectWithValue("Não foi possível postar");
+      }
     }
-    toast.success("Tweet postado!");
   },
 );
 
@@ -154,30 +179,36 @@ export const replyTweetThunk = createAsyncThunk(
       profileOwnerId,
       type,
     }: ReplyTweetThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    await replyTweetService({
-      content: content,
-      tweetId: tweetId,
-      loggedUserToken: loggedUserToken,
-    });
-    if (type === "home") {
-      dispatch(
-        fetchFollowingFeedThunk({
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
-    } else {
-      dispatch(
-        fetchProfileFeedThunk({
-          profileOwnerId: profileOwnerId,
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
+    try {
+      await replyTweetService({
+        content: content,
+        tweetId: tweetId,
+        loggedUserToken: loggedUserToken,
+      });
+      if (type === "home") {
+        dispatch(
+          fetchFollowingFeedThunk({
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      } else {
+        dispatch(
+          fetchProfileFeedThunk({
+            profileOwnerId: profileOwnerId,
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      }
+      toast.success("Tweet postado!");
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        return rejectWithValue("Não foi possível postar");
+      }
     }
-    toast.success("Tweet postado!");
   },
 );
 
@@ -203,29 +234,44 @@ export const likeTweetThunk = createAsyncThunk(
       type,
       profileOwnerId,
     }: LikeUnlikeTweetThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    const result = await likeTweetService({
-      tweetId: tweetId,
-      loggedUserToken: loggedUserToken,
-    });
-    if (type === "home") {
-      dispatch(
-        fetchFollowingFeedThunk({
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
-    } else {
-      dispatch(
-        fetchProfileFeedThunk({
-          profileOwnerId: profileOwnerId,
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
+    try {
+      const result = await likeTweetService({
+        tweetId: tweetId,
+        loggedUserToken: loggedUserToken,
+      });
+      if (type === "home") {
+        dispatch(
+          fetchFollowingFeedThunk({
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      } else {
+        dispatch(
+          fetchProfileFeedThunk({
+            profileOwnerId: profileOwnerId,
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      }
+      return result;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 409) {
+          return rejectWithValue(
+            "Não foi possível curtir. Você já curtiu esse post",
+          );
+        }
+        if (error.response?.status === 404) {
+          return rejectWithValue("Post não encontrado");
+        } else {
+          return rejectWithValue("Não foi possível curtir o post");
+        }
+      }
     }
-    return result;
   },
 );
 
@@ -238,28 +284,43 @@ export const unlikeTweetThunk = createAsyncThunk(
       profileOwnerId,
       type,
     }: LikeUnlikeTweetThunkProps,
-    { dispatch },
+    { dispatch, rejectWithValue },
   ) => {
-    const result = await unlikeTweetService({
-      tweetId: tweetId,
-      loggedUserToken: loggedUserToken,
-    });
-    if (type === "home") {
-      dispatch(
-        fetchFollowingFeedThunk({
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
-    } else {
-      dispatch(
-        fetchProfileFeedThunk({
-          profileOwnerId: profileOwnerId,
-          loggedUserToken: loggedUserToken,
-          silentRefresh: true,
-        }),
-      );
+    try {
+      const result = await unlikeTweetService({
+        tweetId: tweetId,
+        loggedUserToken: loggedUserToken,
+      });
+      if (type === "home") {
+        dispatch(
+          fetchFollowingFeedThunk({
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      } else {
+        dispatch(
+          fetchProfileFeedThunk({
+            profileOwnerId: profileOwnerId,
+            loggedUserToken: loggedUserToken,
+            silentRefresh: true,
+          }),
+        );
+      }
+      return result;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 409) {
+          return rejectWithValue(
+            "Não foi possível descurtir. Você não curtiu esse post.",
+          );
+        }
+        if (error.response?.status === 404) {
+          return rejectWithValue("Post não encontrado");
+        } else {
+          return rejectWithValue("Não foi possível descurtir o post");
+        }
+      }
     }
-    return result;
   },
 );

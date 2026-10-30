@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { replyTweetThunk } from "../../store/tweet/tweetThunks";
 import { useAppDispatch } from "../../store";
+import toast from "react-hot-toast";
 interface Props {
   tweetId: string;
   loggedUserToken: string;
@@ -21,6 +22,24 @@ export function ReplyTweet({
   // Variáveis
   const [text, setText] = useState("");
   const dispatch = useAppDispatch();
+
+  async function handleReplyTweet() {
+    try {
+      await dispatch(
+        replyTweetThunk({
+          content: text,
+          tweetId: tweetId,
+          loggedUserToken: loggedUserToken,
+          profileOwnerId: profileOwnerId,
+          type: type,
+        }),
+      ).unwrap();
+      setText("");
+      closeReplyTweetModal();
+    } catch (error) {
+      toast.error(error as string);
+    }
+  }
 
   return (
     <>
@@ -43,19 +62,7 @@ export function ReplyTweet({
       <div className="flex justify-self-end justify-end w-110 2xl:w-150 mt-1">
         <button
           className="btn btn-primary text-white mt-1"
-          onClick={async () => {
-            await dispatch(
-              replyTweetThunk({
-                content: text,
-                tweetId: tweetId,
-                loggedUserToken: loggedUserToken,
-                profileOwnerId: profileOwnerId,
-                type: type,
-              }),
-            );
-            setText("");
-            closeReplyTweetModal();
-          }}
+          onClick={() => handleReplyTweet()}
         >
           Tweetar
         </button>
