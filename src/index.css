@@ -134,6 +134,21 @@ button {
   outline: none;
 }
 
+/*Input pesquisar*/
+
+#search {
+  position: relative;
+}
+
+#search input {
+  width: 100%;
+}
+
+#search svg {
+  position: absolute;
+  right: 20px;
+}
+
 /* Curtir */
 
 @keyframes heartLike {
