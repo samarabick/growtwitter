@@ -2,27 +2,27 @@ import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { getAllUsersThunk } from "../../store/user/userThunks";
 import { useAppDispatch } from "../../store";
-import type { Profile } from "../../types";
+import type { Author } from "../../types";
+import { CardFollowers } from "../../components/Profile/CardFollowers";
 
 export function Explore() {
   const [text, setText] = useState("");
   const dispatch = useAppDispatch();
-  const [listUsers, setListUsers] = useState([]);
+  const [listUsers, setListUsers] = useState<Author[]>([]);
 
   async function handleSearchUsers() {
-    const users = await dispatch(getAllUsersThunk());
-    const listAllUsers: Profile[] = users.payload;
+    setListUsers([]);
+    try {
+      const users = (await dispatch(getAllUsersThunk())).payload;
 
-    listAllUsers.map((user) => {
-      if (user.username.includes(text)) {
-        setListUsers((prev) => ({
-          ...prev,
-          user,
-        }));
-      }
-    });
-    // Preciso terminar a lógica de buscar um usuário
-    listUsers.map((item) => console.log(item));
+      users.map((user: Author) => {
+        if (user.username.includes(text)) {
+          setListUsers((prev) => [...prev, user]);
+        }
+      });
+    } catch (error) {
+      console.log(error);
+    }
   }
 
   return (
@@ -32,22 +32,26 @@ export function Explore() {
         <input
           type="text"
           className="m-2 pl-2 p-1 input-primary"
-          placeholder="Pesquisar"
+          placeholder="Pesquisar usuário"
+          title="Pesquise pelo @username"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               handleSearchUsers();
+              setText("");
             }
           }}
         />
       </div>
       <div className="2xl:mx-30">
-        <p>Assunto sobre Esportes</p>
-        <p>Assunto do Momento</p>
-        <p>Assunto sobre Música</p>
-        <p>Assunto sobre Filmes e Cinema</p>
-        <p>Assunto sobre Entretenimento</p>
+        <div>
+          {listUsers.length > 0 ? (
+            listUsers.map((user) => <CardFollowers profile={user} />)
+          ) : (
+            <p>Nada por aqui</p>
+          )}
+        </div>
       </div>
     </>
   );
