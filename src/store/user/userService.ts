@@ -48,15 +48,3 @@ export async function newAccount({
     throw error;
   }
 }
-
-export async function getAllUsers() {
-  try {
-    const result = await axios.get(
-      `https://growtwitter-api-dny6.onrender.com/users`,
-    );
-    return result.data.data;
-  } catch (error) {
-    console.log(error);
-    throw error;
-  }
-}

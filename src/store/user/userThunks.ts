@@ -6,7 +6,7 @@ import {
 } from "../user/userService";
 import { login as loginService } from "../user/userService";
 import { getUser, getUserProfile } from "./userSlice";
-import { getAllUsers as getAllUsersService } from "../user/userService";
+
 import { getProfile as getProfileService } from "./../profile/profileService";
 import type { GetProfileProps } from "../profile/profileService";
 import axios from "axios";
@@ -86,18 +86,6 @@ export const createNewAccount = createAsyncThunk(
       return rejectWithValue(
         "Não foi possível criar a conta. Tente novamente.",
       );
-    }
-  },
-);
-
-export const getAllUsersThunk = createAsyncThunk(
-  "getAllUsersThunk",
-  async () => {
-    try {
-      const getAllUsers = await getAllUsersService();
-      return getAllUsers;
-    } catch (error) {
-      console.log(error);
     }
   },
 );

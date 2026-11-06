@@ -5,6 +5,7 @@ import {
   followProfile as followProfileService,
   unfollowProfile as unfollowProfileService,
 } from "./profileService";
+import { getAllUsers as getAllUsersService } from "../profile/profileService";
 import { getProfile as getProfileSlice } from "./profileSlice";
 import { loadProfileUserLoggedThunk } from "../user/userThunks";
 import axios from "axios";
@@ -97,6 +98,18 @@ export const unfollowProfileThunk = createAsyncThunk(
           "Não foi possível deixar de seguir. Tente novamente.",
         );
       }
+    }
+  },
+);
+
+export const getAllUsersThunk = createAsyncThunk(
+  "getAllUsersThunk",
+  async () => {
+    try {
+      const getAllUsers = await getAllUsersService();
+      return getAllUsers;
+    } catch (error) {
+      console.log(error);
     }
   },
 );
