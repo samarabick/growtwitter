@@ -25,7 +25,7 @@ export function UnfollowModal({
         onClose={() => closeUnfollowModal()}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 backdrop-blur-[2px] bg-black/1">
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 backdrop-blur-[2px] bg-black/15">
           <DialogPanel className="max-w-lg space-y-4 modal">
             <DialogTitle>
               Deixar de seguir

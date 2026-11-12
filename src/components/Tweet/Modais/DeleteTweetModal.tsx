@@ -25,8 +25,11 @@ export function DeleteTweetModal({
         onClose={() => closeDeleteModal()}
         className="relative z-50"
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 backdrop-blur-[2px] bg-black/1">
-          <DialogPanel className="max-w-lg space-y-4 modal">
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 backdrop-blur-[2px] bg-black/15 ">
+          <DialogPanel
+            transition
+            className="max-w-lg space-y-4 modal duration-300 ease-out data-closed:transform-[scale(95%)] data-closed:opacity-0"
+          >
             <DialogTitle className="font-bold text-cupid">
               Excluir post?
             </DialogTitle>

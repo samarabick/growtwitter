@@ -5,6 +5,7 @@ import { useAppDispatch } from "../../store";
 import type { Author } from "../../types";
 import { CardFollowers } from "../../components/Profile/CardFollowers";
 import { Zoomies } from "ldrs/react";
+import { SearchModal } from "./searchModal";
 
 export function Explore() {
   // Variáveis
@@ -27,6 +28,15 @@ export function Explore() {
   // Estado da busca dos últimos 5 usuários criados
   const [loadingLastFive, setLoadingLastFive] = useState(true);
 
+  // Estado do modal de mínimo de pesquisa
+  const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+
+  // Função para fechar modal de mínimo de pesquisa
+
+  function closeSearchModal() {
+    setIsSearchModalOpen(false);
+  }
+
   // Busca a lista total de usuários da API e já faz slice dos últimos 5 registrados para exibir na tela
   useEffect(() => {
     async function getAllUsers() {
@@ -41,17 +51,21 @@ export function Explore() {
 
   async function handleSearchUsers() {
     setListSearchUsers([]);
-    try {
-      setIsSearchProfileLoading(true);
-      listAllUsers.map((user: Author) => {
-        if (user.username.toLowerCase().includes(text.toLowerCase())) {
-          setListSearchUsers((prev) => [...prev, user]);
-        }
-      });
-    } catch (error) {
-      console.log(error);
-    } finally {
-      setIsSearchProfileLoading(false);
+    if (text.length < 3) {
+      setIsSearchModalOpen(true);
+    } else {
+      try {
+        setIsSearchProfileLoading(true);
+        listAllUsers.map((user: Author) => {
+          if (user.username.toLowerCase().includes(text.toLowerCase())) {
+            setListSearchUsers((prev) => [...prev, user]);
+          }
+        });
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setIsSearchProfileLoading(false);
+      }
     }
   }
 
@@ -123,6 +137,10 @@ export function Explore() {
           )}
         </div>
       </div>
+      <SearchModal
+        isSearchModalOpen={isSearchModalOpen}
+        closeSearchModal={closeSearchModal}
+      />
     </>
   );
 }
