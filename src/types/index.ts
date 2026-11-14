@@ -53,3 +53,12 @@ export interface Tweet {
   replies: Tweet[];
   likes: Like[];
 }
+
+// Tendencias
+
+export type Cats = {
+  id: string;
+  name: string;
+  image: string;
+  activities: string[];
+};

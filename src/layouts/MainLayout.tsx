@@ -12,6 +12,7 @@ import {
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import meowtter2 from "../assets/meowtter_2.png";
 import { LoginLoadScreen } from "../components/Log/LoginLoadScreen";
+import { Cats } from "../components/Explore/Cats";
 
 export function MainLayout() {
   const userLogged = useAppSelector((state) => state.user.user);
@@ -162,7 +163,12 @@ export function MainLayout() {
           </div>
         </div>
         <aside className="not-md:hidden md:h-screen md:sticky md:top-0 pt-5 border border-tututu rounded-4xl bg-tututu2">
-          <h1>menu lateral</h1>
+          <h1 className="text-xl text-cupid font-bold flex justify-center border-b border-tututu pb-2">
+            Tendências da casa
+          </h1>
+          <div>
+            <Cats />
+          </div>
         </aside>
         {/* Modal de carregamento logout */}
         {isLoading && <LoginLoadScreen type="logout" />}

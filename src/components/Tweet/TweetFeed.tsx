@@ -166,9 +166,11 @@ export function TweetsFeed({
         {/* Ações inferiores do tweet */}
         <div className="pl-1">
           {/* Responder */}
-          <button title="Responder" onClick={() => setIsReplyModalOpen(true)}>
-            <ChatCircleIcon className="size-5 inline pr-1" />
-          </button>
+          {isNotReply && (
+            <button title="Responder" onClick={() => setIsReplyModalOpen(true)}>
+              <ChatCircleIcon className="size-5 inline pr-1" />
+            </button>
+          )}
 
           {/* curtir */}
           <button title="Curtir" onClick={() => handleLike()}>
