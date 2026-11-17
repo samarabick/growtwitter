@@ -8,11 +8,13 @@ import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import toast from "react-hot-toast";
 import { Welcome } from "./Welcome";
 import { followProfileThunk } from "../../store/profile/profileThunks";
+import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 interface NewUser {
   name: string;
   username: string;
   password: string;
   imageUrl?: string;
+  confirmPassword: string;
 }
 
 export function NewAccount() {
@@ -22,6 +24,7 @@ export function NewAccount() {
     name: "",
     username: "",
     password: "",
+    confirmPassword: "",
   });
 
   // Estado do loading
@@ -33,6 +36,12 @@ export function NewAccount() {
   // Estado de uso do username
   const [usingUsername, setUsingUsername] = useState(false);
 
+  // Estado do password (show/hidden)
+  const [hiddenPassword, setHiddenPassword] = useState(true);
+
+  // Estado do confirmPassword (show/hidden)
+  const [hiddenConfirmPassword, setHiddenConfirmPassword] = useState(true);
+
   // Estado do modal de Welcome
   const isWelcomeModal = useAppSelector((state) => state.user.isWelcomeModal);
 
@@ -43,24 +52,26 @@ export function NewAccount() {
     password,
     imageUrl,
   }: CreateNewAccount) {
-    try {
-      setIsLoading(true);
-      setSentForm(true);
-      await dispatch(
-        createNewAccount({
-          name: name,
-          username: username,
-          password: password,
-          imageUrl: imageUrl,
-        }),
-      ).unwrap();
-    } catch (error) {
-      toast.error(error as string);
-      if (error === "Nome de usuário já está em uso") {
-        setUsingUsername(true);
+    setSentForm(true);
+    if (newUser.password === newUser.confirmPassword) {
+      try {
+        setIsLoading(true);
+        await dispatch(
+          createNewAccount({
+            name: name,
+            username: username,
+            password: password,
+            imageUrl: imageUrl,
+          }),
+        ).unwrap();
+      } catch (error) {
+        toast.error(error as string);
+        if (error === "Nome de usuário já está em uso") {
+          setUsingUsername(true);
+        }
+      } finally {
+        setIsLoading(false);
       }
-    } finally {
-      setIsLoading(false);
     }
   }
 
@@ -92,11 +103,13 @@ export function NewAccount() {
               className="max-w-70 justify-center self-center"
             />
           </div>
+          <div className="register-layout">
+            <h2 className="font-bold text-cupid text-2xl justify-self-center">
+              Crie sua nova conta
+            </h2>
+          </div>
 
-          <h2 className="font-bold text-cupid text-2xl justify-self-center">
-            Crie sua nova conta
-          </h2>
-          <div className="grid mx-10 my-1">
+          <div className="register-layout">
             <label htmlFor="name">Nome</label>
 
             <input
@@ -121,7 +134,7 @@ export function NewAccount() {
               </span>
             )}
           </div>
-          <div className="grid mx-10 my-1">
+          <div className="register-layout">
             <label htmlFor="username">Usuário</label>
             <input
               type="text"
@@ -153,10 +166,11 @@ export function NewAccount() {
               </span>
             )}
           </div>
-          <div className="grid mx-10 my-1">
+          <div className="register-layout relative">
             <label htmlFor="password">Senha</label>
+
             <input
-              type="text"
+              type={hiddenPassword ? "password" : "text"}
               required
               minLength={5}
               id="password"
@@ -168,18 +182,61 @@ export function NewAccount() {
               className={
                 sentForm
                   ? newUser.password.length < 5
-                    ? "p-1 pl-2 input-error"
-                    : "p-1 pl-2 input-primary"
-                  : "p-1 pl-2 input-primary"
+                    ? "p-1 pl-2 input-error "
+                    : "p-1 pl-2 input-primary "
+                  : "p-1 pl-2 input-primary "
               }
             />
+            <button onClick={() => setHiddenPassword(!hiddenPassword)}>
+              {hiddenPassword ? (
+                <EyeSlashIcon className="text-cupid password" />
+              ) : (
+                <EyeIcon className="text-cupid password" />
+              )}
+            </button>
+
             {sentForm && newUser.password.length < 5 && (
               <span className="text-sm text-[#ff0062]">
                 *Digite pelo menos 5 caracteres
               </span>
             )}
           </div>
-          <div className="grid mx-10 my-1">
+          <div className="register-layout relative">
+            <label htmlFor="password">Confirme a senha</label>
+            <input
+              type={hiddenConfirmPassword ? "password" : "text"}
+              required
+              minLength={5}
+              id="confirmPassword"
+              value={newUser?.confirmPassword}
+              onChange={(e) =>
+                setNewUser({ ...newUser, confirmPassword: e.target.value })
+              }
+              placeholder="Confirme a senha"
+              className={
+                sentForm
+                  ? newUser.confirmPassword != newUser.password
+                    ? "p-1 pl-2 input-error"
+                    : "p-1 pl-2 input-primary"
+                  : "p-1 pl-2 input-primary"
+              }
+            />
+            <button
+              onClick={() => setHiddenConfirmPassword(!hiddenConfirmPassword)}
+            >
+              {hiddenConfirmPassword ? (
+                <EyeSlashIcon className="text-cupid password" />
+              ) : (
+                <EyeIcon className="text-cupid password" />
+              )}
+            </button>
+            {sentForm && newUser.confirmPassword != newUser.password && (
+              <span className="text-sm text-[#ff0062]">
+                As senhas precisam estar iguais
+              </span>
+            )}
+          </div>
+          <div className="register-layout">
             <label htmlFor="image">Foto de Perfil</label>
             <input
               type="text"
@@ -192,7 +249,7 @@ export function NewAccount() {
               className="p-1 pl-2 input-primary"
             />
           </div>
-          <div className="grid mx-10 my-1">
+          <div className="register-layout">
             <button
               onClick={() =>
                 handleCreate({
@@ -208,8 +265,8 @@ export function NewAccount() {
             </button>
           </div>
 
-          <div className="grid mx-10 my-1 justify-self-center">
-            <Link to="/" className="link">
+          <div className="register-layout">
+            <Link to="/" className="link justify-self-center">
               Voltar ao login
             </Link>
           </div>

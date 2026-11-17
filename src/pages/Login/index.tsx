@@ -6,6 +6,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import meowtter2 from "../../assets/meowtter_2.png";
 import toast from "react-hot-toast";
+import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
 
 export interface User {
   username: string;
@@ -58,7 +59,7 @@ export function Login() {
               className="max-w-70 justify-center self-center"
             />
           </div>
-          <div className="grid m-10">
+          <div className="register-layout">
             <label htmlFor="username">Usuário</label>
             <input
               type="text"
@@ -68,6 +69,8 @@ export function Login() {
               placeholder="Usuário"
               className="p-1 pl-2 input-primary"
             />
+          </div>
+          <div className="register-layout relative">
             <label htmlFor="password">Senha</label>
             <input
               type={hiddenPassword ? "password" : "text"}
@@ -78,13 +81,17 @@ export function Login() {
               className="p-1 pl-2 input-primary"
             />
             <div className="flex mt-1">
-              <input
-                type="checkbox"
-                id="showPassword"
-                onChange={() => setHiddenPassowrd(!hiddenPassword)}
-                className="mr-1 accent-azalea"
-              />
-              <label htmlFor="showPassword">Mostrar senha</label>
+              <button
+                onClick={() => {
+                  setHiddenPassowrd(!hiddenPassword);
+                }}
+              >
+                {hiddenPassword ? (
+                  <EyeSlashIcon className="text-cupid password" />
+                ) : (
+                  <EyeIcon className="text-cupid password" />
+                )}
+              </button>
             </div>
             <div className="justify-self-center">
               <Link to="/criar-conta" className="link">
