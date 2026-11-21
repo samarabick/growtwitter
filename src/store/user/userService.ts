@@ -48,3 +48,21 @@ export async function newAccount({
     throw error;
   }
 }
+
+// Envia a foto do upload do pc para hospedar e retornar a URL, já que a API do growtwitter somente aceita URL.
+export async function sendPhotoToCloudinary(img: File) {
+  try {
+    const formData = new FormData();
+    formData.append("file", img);
+    formData.append("upload_preset", "meowtter");
+    const result = await axios.post(
+      `https://api.cloudinary.com/v1_1/lwfqp0w7/upload`,
+      formData,
+    );
+    console.log(result);
+    return result.data.secure_url;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}

@@ -72,6 +72,7 @@ export const createNewAccount = createAsyncThunk(
         imageUrl: imageUrl,
       });
       dispatch(loadLogin({ username: username, password: password }));
+
       return creating;
     } catch (error) {
       if (axios.isAxiosError(error)) {

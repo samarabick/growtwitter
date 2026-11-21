@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import meowtter2 from "../../assets/meowtter_2.png";
 import { Link } from "react-router-dom";
-import { type CreateNewAccount } from "../../store/user/userService";
+import {
+  sendPhotoToCloudinary,
+  type CreateNewAccount,
+} from "../../store/user/userService";
 import { createNewAccount } from "../../store/user/userThunks";
 import { useAppDispatch, useAppSelector } from "../../store";
 import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
@@ -45,16 +48,28 @@ export function NewAccount() {
   // Estado do modal de Welcome
   const isWelcomeModal = useAppSelector((state) => state.user.isWelcomeModal);
 
+  // Estado da foto
+  const [photo, setPhoto] = useState<File | null>(null);
+
+  // Função para pegar a foto
+
+  function handleImage(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+
+    if (file) {
+      setPhoto(file);
+    }
+  }
+
   // Função para criar a nova conta
-  async function handleCreate({
-    name,
-    username,
-    password,
-    imageUrl,
-  }: CreateNewAccount) {
+  async function handleCreate({ name, username, password }: CreateNewAccount) {
     setSentForm(true);
     if (newUser.password === newUser.confirmPassword) {
       try {
+        let imageUrl = "";
+        if (photo != null) {
+          imageUrl = await sendPhotoToCloudinary(photo);
+        }
         setIsLoading(true);
         await dispatch(
           createNewAccount({
@@ -239,12 +254,11 @@ export function NewAccount() {
           <div className="register-layout">
             <label htmlFor="image">Foto de Perfil</label>
             <input
-              type="text"
+              type="file"
+              accept="image/*"
               id="image"
               value={newUser?.imageUrl}
-              onChange={(e) =>
-                setNewUser({ ...newUser, imageUrl: e.target.value })
-              }
+              onChange={handleImage}
               placeholder="Foto de perfil"
               className="p-1 pl-2 input-primary"
             />
