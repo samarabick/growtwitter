@@ -59,7 +59,7 @@ export function ReplyTweet({
         />
       </div>
 
-      <div className="flex justify-self-end justify-end w-110 2xl:w-150 mt-1">
+      <div className="grid justify-end pt-1">
         <button
           className="btn btn-primary text-white mt-1"
           onClick={() => handleReplyTweet()}

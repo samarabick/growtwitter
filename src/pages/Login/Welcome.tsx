@@ -15,15 +15,15 @@ export function Welcome() {
   const dispatch = useAppDispatch();
 
   return (
-    <div className="fixed inset-0 grid place-items-center page-fade">
-      <div className="fixed inset-0 h-screen w-screen backdrop-blur-[2px] grid">
+    <div className="fixed inset-0 flex flex-col place-items-center page-fade backdrop-blur-[1000px]">
+      <div className="fixed inset-0 h-screen w-screen grid">
         <div className="self-center justify-self-center">
-          <div className="relative modal-login-n-out w-xl h-160 xxl:h-200">
+          <div className="flex flex-col items-center justify-center modal-login-n-out w-xl h-160 xxl:h-200">
             <svg
               role="img"
               aria-label="Logo Meowtter"
               viewBox="0 0 80 80"
-              className="w-40 justify-self-center mt-10"
+              className="w-40 mt-5"
             >
               {/* logo */}
               <image href={logo} height="80" width="80" />
@@ -57,15 +57,13 @@ export function Welcome() {
               </g>
             </svg>
             <div>
-              <p className="text-cupid font-bold justify-self-center mt-5 text-xl">
-                Bem-vindo(a)
-              </p>
+              <p className="text-cupid font-bold mt-5 text-xl">Bem-vindo(a)</p>
             </div>
-            <div className="flex items-center justify-self-center text-azalea">
+            <div className="flex items-center text-azalea">
               <p className="mr-0.5">Encontre a criadora desse projeto</p>
               <HeartIcon />
             </div>
-            <div className="mx-10 mt-10">
+            <div className="m-5 flex">
               <a
                 href="https://www.linkedin.com/in/samara-bick/"
                 target="blank"
@@ -91,13 +89,13 @@ export function Welcome() {
                 Github
               </a>
             </div>
-            <div className="grid mx-10 my-1 justify-self-center absolute bottom-10">
+            <div>
               <Link
                 to="/home"
                 className="link flex items-center justify-center m-1 text-xl"
                 onClick={() => dispatch(closeWelcomeModal())}
               >
-                Avançar
+                Ir para Meowtter
                 <ArrowRightIcon />
               </Link>
             </div>

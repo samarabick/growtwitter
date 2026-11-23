@@ -50,14 +50,10 @@ export function Login() {
 
   return (
     <>
-      <div className="h-screen w-screen grid pb-1">
-        <div className="justify-self-center modal-login-n-out self-center">
-          <div className="grid m-10">
-            <img
-              src={meowtter2}
-              alt=""
-              className="max-w-70 justify-center self-center"
-            />
+      <div className="h-screen w-screen grid">
+        <div className="justify-self-center modal-login-n-out self-center w-md">
+          <div className="grid justify-center">
+            <img src={meowtter2} alt="" className="max-w-70" />
           </div>
           <div className="register-layout">
             <label htmlFor="username">Usuário</label>

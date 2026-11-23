@@ -111,12 +111,8 @@ export function NewAccount() {
     <>
       <div className="h-screen w-screen grid pb-1">
         <div className="justify-self-center modal-login-n-out self-center">
-          <div className="grid m-10">
-            <img
-              src={meowtter2}
-              alt=""
-              className="max-w-70 justify-center self-center"
-            />
+          <div className="grid justify-center">
+            <img src={meowtter2} alt="" className="max-w-70" />
           </div>
           <div className="register-layout">
             <h2 className="font-bold text-cupid text-2xl justify-self-center">
@@ -260,7 +256,7 @@ export function NewAccount() {
               value={newUser?.imageUrl}
               onChange={handleImage}
               placeholder="Foto de perfil"
-              className="p-1 pl-2 input-primary"
+              className="p-1 pl-2 input-primary cursor-pointer"
             />
           </div>
           <div className="register-layout">
