@@ -13,6 +13,8 @@ import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import meowtter2 from "../assets/meowtter_2.png";
 import { LoginLoadScreen } from "../components/Log/LoginLoadScreen";
 import { Cats } from "../components/Explore/Cats";
+// import { FindTheCreatorModal } from "./FindTheCreatorModal.tsx";
+import { Welcome } from "../components/Log/Welcome";
 
 export function MainLayout() {
   const userLogged = useAppSelector((state) => state.user.user);
@@ -40,6 +42,15 @@ export function MainLayout() {
   }
 
   const location = useLocation().pathname;
+
+  // Estado do modal "Conheça a criadora";
+  const [isFindTheCreatorModalOpen, setIsFindTheCreatorModal] = useState(false);
+
+  // Fechar modal "Conheça a criadora"
+
+  function closeFindTheCreatorModal() {
+    setIsFindTheCreatorModal(false);
+  }
 
   return (
     <>
@@ -169,9 +180,25 @@ export function MainLayout() {
           <div>
             <Cats />
           </div>
+          <div className="grid">
+            <button
+              className="justify-center text-shine text-bold absolute bottom-5 right-10 2xl:right-15"
+              onClick={() => setIsFindTheCreatorModal(true)}
+            >
+              Conheça a criadora ♡
+            </button>
+          </div>
         </aside>
         {/* Modal de carregamento logout */}
         {isLoading && <LoginLoadScreen type="logout" />}
+        {/* Modal de Conheça a criadora */}
+        {isFindTheCreatorModalOpen && (
+          <Welcome
+            closeWelcomeModal={closeFindTheCreatorModal}
+            isWelcomeModalOpen={isFindTheCreatorModalOpen}
+            type="logged"
+          />
+        )}
       </div>
     </>
   );

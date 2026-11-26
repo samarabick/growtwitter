@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import meowtter2 from "../../assets/meowtter_2.png";
 import { Link } from "react-router-dom";
 import {
@@ -9,9 +9,9 @@ import { createNewAccount } from "../../store/user/userThunks";
 import { useAppDispatch, useAppSelector } from "../../store";
 import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import toast from "react-hot-toast";
-import { Welcome } from "./Welcome";
-import { followProfileThunk } from "../../store/profile/profileThunks";
+import { Welcome } from "../../components/Log/Welcome";
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
+import { closeWelcomeModal } from "../../store/user/userSlice";
 interface NewUser {
   name: string;
   username: string;
@@ -90,28 +90,11 @@ export function NewAccount() {
     }
   }
 
-  // Usuário criado
-  const userCreated = useAppSelector((state) => state.user.user);
-
-  // Função para seguir meu perfil automaticamente quando a nova conta for criada
-  useEffect(() => {
-    async function followSamara() {
-      await dispatch(
-        followProfileThunk({
-          loggedUserToken: userCreated.token,
-          profileOwnerId: "5323bed9-6289-41c3-9e28-f03213bbdeeb",
-          userLoggedId: userCreated.id,
-        }),
-      );
-    }
-    followSamara();
-  }, [userCreated]);
-
   return (
     <>
       <div className="h-screen w-screen grid pb-1">
         <div className="justify-self-center modal-login-n-out self-center">
-          <div className="grid justify-center">
+          <div className="grid m-10 justify-center">
             <img src={meowtter2} alt="" className="max-w-70" />
           </div>
           <div className="register-layout">
@@ -256,7 +239,7 @@ export function NewAccount() {
               value={newUser?.imageUrl}
               onChange={handleImage}
               placeholder="Foto de perfil"
-              className="p-1 pl-2 input-primary cursor-pointer"
+              className="p-1 pl-2 input-primary"
             />
           </div>
           <div className="register-layout">
@@ -283,7 +266,15 @@ export function NewAccount() {
         </div>
       </div>
       {isLoading && <LoginLoadScreen type="newAccount" />}
-      <div>{isWelcomeModal && <Welcome />}</div>
+      <div>
+        {isWelcomeModal && (
+          <Welcome
+            type="newAccount"
+            isWelcomeModalOpen={isWelcomeModal}
+            closeWelcomeModal={closeWelcomeModal}
+          />
+        )}
+      </div>
     </>
   );
 }

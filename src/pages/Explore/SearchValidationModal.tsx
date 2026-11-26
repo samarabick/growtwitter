@@ -5,7 +5,10 @@ interface Props {
   closeSearchModal: () => void;
 }
 
-export function SearchModal({ isSearchModalOpen, closeSearchModal }: Props) {
+export function SearchValidationModal({
+  isSearchModalOpen,
+  closeSearchModal,
+}: Props) {
   return (
     <>
       <div>

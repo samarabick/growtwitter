@@ -5,7 +5,7 @@ import { useAppDispatch } from "../../store";
 import type { Author } from "../../types";
 import { CardFollowers } from "../../components/Profile/CardFollowers";
 import { Zoomies } from "ldrs/react";
-import { SearchModal } from "./searchModal";
+import { SearchValidationModal } from "./SearchValidationModal";
 
 export function Explore() {
   // Variáveis
@@ -137,7 +137,7 @@ export function Explore() {
           )}
         </div>
       </div>
-      <SearchModal
+      <SearchValidationModal
         isSearchModalOpen={isSearchModalOpen}
         closeSearchModal={closeSearchModal}
       />

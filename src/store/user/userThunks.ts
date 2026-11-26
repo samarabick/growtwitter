@@ -10,6 +10,7 @@ import { getUser, getUserProfile } from "./userSlice";
 import { getProfile as getProfileService } from "./../profile/profileService";
 import type { GetProfileProps } from "../profile/profileService";
 import axios from "axios";
+import { followProfileThunk } from "../profile/profileThunks";
 
 export const loadLogin = createAsyncThunk(
   "login/loadLogin",
@@ -27,6 +28,8 @@ export const loadLogin = createAsyncThunk(
           image: user.authUser.imageUrl,
         }),
       );
+      console.log("loadLogin", user);
+      return user;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 404) {
@@ -65,15 +68,30 @@ export const createNewAccount = createAsyncThunk(
     { rejectWithValue, dispatch },
   ) => {
     try {
-      const creating = await newAccount({
+      await newAccount({
         name: name,
         username: username,
         password: password,
         imageUrl: imageUrl,
       });
-      dispatch(loadLogin({ username: username, password: password }));
+      const login = await dispatch(
+        loadLogin({ username: username, password: password }),
+      ).unwrap();
 
-      return creating;
+      const authToken: string = login.authToken;
+      const userLoggedId: string = login.authUser.Id;
+
+      // Função para seguir meu perfil automaticamente quando a nova conta for criada
+      await dispatch(
+        followProfileThunk({
+          loggedUserToken: authToken,
+          userLoggedId: userLoggedId,
+          profileOwnerId: "5323bed9-6289-41c3-9e28-f03213bbdeeb",
+        }),
+      );
+
+      console.log("createNewAccount", login);
+      return login;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         if (error.response?.status === 404) {
