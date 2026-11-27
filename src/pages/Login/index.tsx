@@ -7,6 +7,7 @@ import { LoginLoadScreen } from "../../components/Log/LoginLoadScreen";
 import meowtter2 from "../../assets/meowtter_2.png";
 import toast from "react-hot-toast";
 import { EyeIcon, EyeSlashIcon } from "@phosphor-icons/react";
+import { Welcome } from "../../components/Log/Welcome";
 
 export interface User {
   username: string;
@@ -48,10 +49,18 @@ export function Login() {
   //Mostrar/ocultar senha
   const [hiddenPassword, setHiddenPassowrd] = useState(true);
 
+  // Estado do modal "Conheça a criadora";
+  const [isFindTheCreatorModalOpen, setIsFindTheCreatorModal] = useState(false);
+
+  // Fechar modal "Conheça a criadora
+  function closeFindTheCreatorModal() {
+    setIsFindTheCreatorModal(false);
+  }
+
   return (
     <>
-      <div className="h-screen w-screen grid">
-        <div className="justify-self-center modal-login-n-out self-center w-md">
+      <div className="h-screen w-screen grid relative">
+        <div className="justify-self-center modal-login-n-out self-center w-md flex flex-col">
           <div className="grid justify-center">
             <img src={meowtter2} alt="" className="max-w-70" />
           </div>
@@ -107,11 +116,27 @@ export function Login() {
             </button>
           </div>
         </div>
+        <footer className="absolute bottom-3 left-1/2 -translate-x-1/2 -translate-y-1/2">
+          <button
+            className="text-shine text-bold"
+            onClick={() => setIsFindTheCreatorModal(true)}
+          >
+            Conheça a criadora ♡
+          </button>
+        </footer>
       </div>
 
       {/* Carregamento  */}
-
       {isLoading && <LoginLoadScreen type="login" />}
+
+      {/* Modal Conheça a criadora */}
+      {isFindTheCreatorModalOpen && (
+        <Welcome
+          type="logged"
+          isWelcomeModalOpen={isFindTheCreatorModalOpen}
+          closeWelcomeModal={closeFindTheCreatorModal}
+        />
+      )}
     </>
   );
 }

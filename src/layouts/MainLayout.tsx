@@ -55,7 +55,7 @@ export function MainLayout() {
   return (
     <>
       <div className="grid sm:grid-cols-[200px_minmax(0,1fr)] md:grid-cols-[250px_minmax(0,1fr)250px] 2xl:grid-cols-[300px_minmax(0,1fr)_300px] lg:mx-20 2xl:mx-50">
-        <aside className="sm:h-screen sm:sticky sm:top-0 sm:pl-2 text-xl relative border border-tututu rounded-4xl bg-tututu2 grid">
+        <aside className="sm:h-screen sm:sticky sm:top-0 sm:pl-2 text-xl relative border border-tututu rounded-4xl bg-tututu2 grid shadow-md">
           <div className="mt-10 px-4">
             <div>
               <img src={meowtter2} alt="" />
@@ -127,7 +127,7 @@ export function MainLayout() {
               </button>
             </div>
           </div>
-          <div className="sm:absolute sm:bottom-10 hover:bg-cupid/20 transition duration-200 text-cupid justify-self-center btn">
+          <div className="sm:absolute sm:bottom-10 hover:bg-cupid/20 transition duration-200 text-cupid justify-self-center btn border-gray-300">
             <Menu>
               <MenuButton className="flex">
                 <img
@@ -159,10 +159,10 @@ export function MainLayout() {
             type={location}
           />
         </aside>
-        <div className="border border-tututu rounded-4xl bg-tututu2 grid">
+        <div className="border border-tututu rounded-4xl bg-tututu2 flex flex-col shadow-md">
           {/* Novo tweet  */}
           {location === "/home" && (
-            <div className="not-xl:hidden justify-self-center self-start py-5 ">
+            <div className="not-xl:hidden self-center py-5 ">
               <NewTweet
                 closeNewTweetModal={closeNewTweetModal}
                 type={location}
@@ -173,7 +173,7 @@ export function MainLayout() {
             <Outlet />
           </div>
         </div>
-        <aside className="not-md:hidden md:h-screen md:sticky md:top-0 pt-5 border border-tututu rounded-4xl bg-tututu2">
+        <aside className="not-md:hidden md:h-screen md:sticky md:top-0 pt-5 border border-tututu rounded-4xl bg-tututu2 shadow-md">
           <h1 className="text-xl text-cupid font-bold flex justify-center border-b border-tututu pb-2">
             Tendências da casa
           </h1>

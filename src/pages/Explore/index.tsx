@@ -101,7 +101,7 @@ export function Explore() {
           </div>
         )}
       </div>
-      <div className="2xl:mx-30">
+      <div>
         <div>
           {listSearchUsers.length > 0 && (
             <div>

@@ -47,35 +47,33 @@ export function Feed({ fetchFeed, type }: Props) {
 
   return (
     <>
-      <div>
-        {isFeedLoading ? (
-          <div className="px-3 h-3 justify-center grid">
-            <Zoomies
-              size="450"
-              stroke="4"
-              bgOpacity="0"
-              speed="1.7"
-              color="#0f102e"
-            />
-          </div>
-        ) : tweetsList.length > 0 ? (
-          tweetsList.map((tweet: Tweet) => (
-            <>
-              <div className="shadow-b-md border-t border-tututu ">
-                <TweetsFeed
-                  tweet={tweet}
-                  loggedUserToken={loggedUser.token}
-                  profileOwnerId={profileOwnerId}
-                  isNotReply={true}
-                  type={type}
-                />
-              </div>
-            </>
-          ))
-        ) : (
-          <p>Nenhum tweet</p>
-        )}
-      </div>
+      {isFeedLoading ? (
+        <div className="px-3 justify-center grid">
+          <Zoomies
+            size="450"
+            stroke="4"
+            bgOpacity="0"
+            speed="1.7"
+            color="#0f102e"
+          />
+        </div>
+      ) : tweetsList.length > 0 ? (
+        tweetsList.map((tweet: Tweet) => (
+          <>
+            <div className="shadow-b-md border-t border-tututu ">
+              <TweetsFeed
+                tweet={tweet}
+                loggedUserToken={loggedUser.token}
+                profileOwnerId={profileOwnerId}
+                isNotReply={true}
+                type={type}
+              />
+            </div>
+          </>
+        ))
+      ) : (
+        <p>Nenhum tweet</p>
+      )}
     </>
   );
 }
